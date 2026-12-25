@@ -1,0 +1,10 @@
+# Crimson Dialogue 0.5.0: the Python packages Crimson Dialogue Studio needs.
+# Only for the download "without Python" (the one "with Python" has them inside). Install them with:
+#     py -3.12 -m pip install -r requirements.txt
+numpy==2.5.5
+scipy==1.18.1
+pillow==13.0.0
+lz4==4.4.5
+cryptography==51.0.1
+cffi==2.1.1
+pycparser==3.12

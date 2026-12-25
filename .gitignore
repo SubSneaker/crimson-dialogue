@@ -1,0 +1,8 @@
+out/
+__pycache__/
+*.pyc
+node_modules/
+studio/data/
+studio/gamedata/
+studio/tools/
+studio/tests/e2e/test-results*/

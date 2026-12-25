@@ -1,0 +1,12 @@
+{
+  "name": "cdbanter-studio-e2e",
+  "private": true,
+  "description": "Clicks through the whole CDBanter Studio page in the installed Chrome, against a sandbox copy of the data.",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.56.1",
+    "vue": "3.5.13"
+  }
+}
