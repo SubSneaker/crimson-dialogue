@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crimson Dialogue Studio · first start</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/img/emblem_32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="/img/emblem_64.png">
+<link rel="stylesheet" href="/style.css">
+<script>try{var t=localStorage.getItem('cdb.theme');t=t&&JSON.parse(t);if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+  /* the first-start page (firststart.py): shown instead of the Studio until the game's files are read */
+  html, body { min-height: 100%; }
+  body { background: var(--bg); }
+  .setup { max-width: 760px; margin: 0 auto; padding: var(--sp-8) var(--sp-4) var(--sp-10); }
+  .setup header { display: flex; align-items: center; gap: var(--sp-3); margin-bottom: var(--sp-5); }
+  .setup header img { height: 56px; width: auto; }
+  .setup h1 { font: 600 26px/1.2 var(--font-serif); }
+  .setup .lead { color: var(--text-2); margin: 0 0 var(--sp-5); }
+  .card { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--r-lg); padding: var(--sp-4) var(--sp-5); box-shadow: var(--shadow-1); margin-bottom: var(--sp-4); }
+  .steps { list-style: none; margin: 0; padding: 0; }
+  .steps li { display: grid; grid-template-columns: 26px 1fr auto; gap: 2px var(--sp-3); padding: var(--sp-3) 0; border-bottom: 1px solid var(--border); align-items: start; }
+  .steps li:last-child { border-bottom: 0; }
+  .mark { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 700; border: 1.5px solid var(--border-strong); color: var(--text-3); margin-top: 1px; }
+  .done .mark { background: var(--ok); border-color: var(--ok); color: #fff; }
+  .running .mark { border-color: var(--accent); color: var(--accent-ink); animation: pulse 1.2s ease-in-out infinite; }
+  .failed .mark { background: var(--bad); border-color: var(--bad); color: #fff; }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 5px var(--accent-soft); } }
+  .st-title { font-weight: 600; }
+  .st-meta { grid-column: 2 / 4; color: var(--text-2); font-size: var(--fs-sm); overflow-wrap: anywhere; }
+  .failed .st-meta { color: var(--bad); }
+  .st-time { color: var(--text-3); font-size: var(--fs-sm); white-space: nowrap; }
+  .bar { grid-column: 2 / 4; height: 6px; background: var(--surface-3); border-radius: var(--r-full); overflow: hidden; margin-top: 4px; }
+  .bar > i { display: block; height: 100%; background: var(--accent); border-radius: inherit; transition: width .6s var(--ease); }
+  .bar.busy > i { width: 35% !important; animation: slide 1.4s ease-in-out infinite; }
+  @keyframes slide { 0% { margin-left: -35%; } 100% { margin-left: 100%; } }
+  .pick h2 { font: 600 19px/1.3 var(--font-serif); margin-bottom: var(--sp-2); }
+  .pick p { margin: 0 0 var(--sp-3); color: var(--text-2); }
+  .pick .row { display: flex; gap: var(--sp-2); flex-wrap: wrap; }
+  .pick input { flex: 1 1 320px; min-width: 0; height: var(--h-md); padding: 0 10px; border: 1px solid var(--border-strong); border-radius: var(--r-md); background: var(--surface); }
+  .msg { padding: var(--sp-3) var(--sp-4); border-radius: var(--r-md); margin-top: var(--sp-3); }
+  .msg.bad { background: var(--bad-soft); color: var(--bad); }
+  .msg.ok { background: var(--ok-soft); color: var(--ok); }
+  #soundCard h2 { font: 600 19px/1.3 var(--font-serif); margin-bottom: var(--sp-2); }
+  .open-row { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); align-items: center; justify-content: space-between; }
+  .hidden { display: none !important; }
+  code { font-family: var(--font-mono); font-size: .92em; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<main class="setup">
+  <header><img src="/img/logo.png" alt=""><div><h1>Crimson Dialogue Studio</h1><div class="muted">First start</div></div></header>
+  <p class="lead">Before the Studio opens, it reads what it needs from your copy of Crimson Desert: the game's voice lines, its
+    quests and places, and its world map. This happens once. Nothing in the game's folder is changed.</p>
+
+  <section class="card pick hidden" id="pick">
+    <h2>Where is Crimson Desert?</h2>
+    <p>The Studio could not find the game by itself. Pick the game's folder: the one named <b>Crimson Desert</b> that has
+      the folder <b>bin64</b> in it. In Steam: right-click Crimson Desert, <b>Manage</b>, <b>Browse local files</b>, then copy
+      the address from the top of that window.</p>
+    <div class="row">
+      <input type="text" id="gameDir" placeholder="for example D:\SteamLibrary\steamapps\common\Crimson Desert" aria-label="The game's folder">
+      <button class="btn" id="browse" type="button">Browse…</button>
+      <button class="btn primary" id="use" type="button">Use this folder</button>
+    </div>
+    <div class="msg bad hidden" id="pickErr" role="alert"></div>
+  </section>
+
+  <section class="card">
+    <ul class="steps" id="steps" aria-live="polite"></ul>
+    <div class="msg bad hidden" id="err" role="alert"></div>
+    <div class="row-actions hidden" id="again" style="margin-top:12px"><button class="btn primary" type="button" id="retry">Try again</button></div>
+    <div class="msg ok hidden" id="ready">The Studio is ready. Opening it…</div>
+    <div class="msg ok hidden open-row" id="readyOpen"><span>The Studio is ready. You can add the sound program first, or later.</span>
+      <button class="btn primary" type="button" id="open">Open the Studio</button></div>
+  </section>
+
+  <!-- the sound program (soundtool.py): shown until it works; it never holds the Studio back -->
+  <section class="card hidden" id="soundCard">
+    <h2>Meanwhile: the sound program <span class="muted">(optional)</span></h2>
+    <div class="sg" id="sound"></div>
+    <div class="row-actions" id="laterRow" style="margin-top:12px"><button class="btn ghost" type="button" id="later">Not now</button>
+      <span class="small muted">You find this again in the Studio: Settings, Listening.</span></div>
+  </section>
+  <p class="small faint" id="logline"></p>
+</main>
+<script src="/soundtool.js"></script>
+<script src="/setup.js"></script>
+</body>
+</html>

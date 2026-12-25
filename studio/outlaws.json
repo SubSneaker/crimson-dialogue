@@ -1,0 +1,1221 @@
+[
+  {
+    "id": "2147483192",
+    "name": "Jeffrey",
+    "region": "Hernand",
+    "place": "Hernand Town",
+    "crime": "Pickpocketing in Hernand",
+    "mission": 1000833,
+    "quest": "Bounty Notice - Jeffrey",
+    "moment": "notice",
+    "why": "The quest opens with a guard sighing over a stack of notices with no wall left to post them. Kliff takes Jeffrey's notice—the first Hernand bounty—and decides to start there.",
+    "lines": [
+      {
+        "id": "1",
+        "speaker": "Kliff",
+        "text": "Guard's run out of wall for these notices. Pickpocket named Jeffrey—might as well start with him."
+      }
+    ]
+  },
+  {
+    "id": "2147483150",
+    "name": "Billy",
+    "region": "Hernand",
+    "place": "Hernand Town",
+    "crime": "Lifting purses at the tavern",
+    "mission": 1000354,
+    "quest": "Bounty Notice - Billy",
+    "moment": "handover",
+    "why": "Billy picked pockets at the Hernand tavern. Right after turning him in, Kliff realises a drunk he lectured there for losing his purse had in fact been robbed by Billy.",
+    "lines": [
+      {
+        "id": "1",
+        "speaker": "Kliff",
+        "text": "Billy's with the guards. Guess I owe that man at the Hernand tavern an apology—told him to drink less when his purse went missing."
+      }
+    ]
+  },
+  {
+    "id": "2147483193",
+    "name": "Simon de Montfort",
+    "region": "Hernand",
+    "place": "Nectarwood Apiary",
+    "crime": "Stealing honey from the apiary",
+    "mission": 1000344,
+    "quest": "Bounty Notice - Simon de Montfort",
+    "moment": "load",
+    "why": "Simon de Montfort stole honey from Nectarwood Apiary. Loading him onto the horse, Kliff jokes that the bees punished him before the bounty did.",
+    "lines": [
+      {
+        "id": "1",
+        "speaker": "Kliff",
+        "text": "[dryly] Simon de Montfort, the honey thief. Bees had first crack at him—at least I get paid."
+      }
+    ]
+  },
+  {
+    "id": "2147483174",
+    "name": "Haldin",
+    "region": "Hernand",
+    "place": "Vilkom Outpost",
+    "crime": "Selling stolen army supplies to bandits",
+    "mission": 1000346,
+    "quest": "Bounty Notice - Haldin",
+    "moment": "after",
+    "why": "Haldin stole Hernand's army supplies and sold them to bandits. Later on a calm stretch of road, Oongka remembers a man who did the same.",
+    "lines": [
+      {
+        "id": "1",
+        "speaker": "Oongka",
+        "text": "That dwarf Haldin—selling Hernand's military supplies to bandits. Knew a man like that once. Sold the boots right off a supply cart."
+      },
+      {
+        "id": "2",
+        "speaker": "Kliff",
+        "text": "What happened to him?"
+      },
+      {
+        "id": "3",
+        "speaker": "Oongka",
+        "text": "Walked back to camp. Barefoot."
+      }
+    ]
+  },
+  {
+    "id": "2147483177",
+    "name": "Alessio",
+    "region": "Hernand",
+    "place": "Greenfield Highlands",
+    "crime": "Leading a gang accused of abduction and murder",
+    "mission": 1000347,
+    "quest": "Bounty Notice - Alessio",
+    "moment": "after",
+    "why": "Alessio led a band of brigands blamed for murders and kidnappings near Greenfield Highlands. After he is handed over, Kliff thinks of the gang; Oongka thinks of the missing first.",
+    "lines": [
+      {
+        "id": "1",
+        "speaker": "Kliff",
+        "text": "Guards will want every name in Alessio's gang. Too many people vanished around Greenfield."
+      },
+      {
+        "id": "2",
+        "speaker": "Oongka",
+        "text": "Let them get the names of the missing first. The brigands can wait."
+      }
+    ]
+  },
+  {
+    "id": "2147483187",
+    "name": "Blix",
+    "region": "Hernand",
+    "place": "Unicorn Cliff",
+    "crime": "Digging up state-owned ruins",
+    "mission": 1000348,
+    "quest": "Bounty Notice - Blix",
+    "moment": "pickup",
+    "why": "Blix is wanted for unauthorized excavation of state-owned ruins—something Kliff himself has done plenty of.",
+    "lines": [
+      {
+        "id": "1",
+        "speaker": "Kliff",
+        "text": "[dryly] Wanted for digging into state-owned ruins, Blix? Better hope nobody asks where I've been poking around."
+      }
+    ]
+  },
+  {
+    "id": "2147483190",
+    "name": "Bianca",
+    "region": "Hernand",
+    "place": "Near Hillside Manor",
+    "crime": "Posing as a nun to lure her victims",
+    "mission": 1000349,
+    "quest": "Bounty Notice - Bianca",
+    "moment": "after",
+    "why": "Bianca posed as a nun, begged people for help and killed them. After she is turned in, Damiane says she will be slower to trust a cry for help; Kliff says he will still stop.",
+    "lines": [
+      {
+        "id": "1",
+        "speaker": "Damian",
+        "text": "Still thinking about Bianca—dressed like a nun, begging travellers for help just to put a blade in them. Next woman who cries out on the road will have to scream twice."
+      },
+      {
+        "id": "2",
+        "speaker": "Kliff",
+        "text": "I'll still stop the first time."
+      }
+    ]
+  },
+  {
+    "id": "2147483194",
+    "name": "Salvatore",
+    "region": "Hernand",
+    "place": "Sunset Valley",
+    "crime": "Fleeing after a killing in Vellua",
+    "mission": 1000350,
+    "quest": "Bounty Notice - Salvatore",
+    "moment": "notice",
+    "why": "The notice says Salvatore killed someone in Vellua and fled toward Sunset Valley. Kliff notes where to start asking.",
+    "lines": [
+      {
+        "id": "1",
+        "speaker": "Kliff",
+        "text": "Salvatore—killed someone in Vellua and bolted for Sunset Valley. Someone in Vellua knows which road he took."
+      }
+    ]
+  },
+  {
+    "id": "2147483191",
+    "name": "Warren",
+    "region": "Hernand",
+    "place": "South Deepwoods",
+    "crime": "Selling unlawful medicine",
+    "mission": 1000352,
+    "quest": "Bounty Notice - Warren",
+    "moment": "ride",
+    "why": "Warren made an unlawful addictive drug and sold it in the Deepwoods. Riding back with him on the horse, Kliff remarks on the poison he was peddling.",
+    "lines": [
+      {
+        "id": "1",
+        "speaker": "Kliff",
+        "text": "Getting folk hooked on whatever's in those bottles, Warren... bet you couldn't even say what you brewed in them."
+      }
+    ]
+  },
+  {
+    "id": "2147483197",
+    "name": "Dante",
+    "region": "Hernand",
+    "place": "Inksworth Bindery",
+    "crime": "Stealing documents from Hillside Manor",
+    "mission": 1000057,
+    "quest": "Dante the Great Thief",
+    "moment": "after",
+    "why": "Dante's own quest (“Dante the Great Thief”, part of “Family Concerns”) ends revealing he allied with the Bleed Bandits to steal an important document from Count Felix's manor. Afterwards Damiane notes he ignored the silver.",
+    "lines": [
+      {
+        "id": "1",
+        "speaker": "Damian",
+        "text": "Still strikes me as odd about Dante. Breaks into Count Felix's manor with the Bleed Bandits, walks past all that silver, and goes straight for the papers."
+      },
+      {
+        "id": "2",
+        "speaker": "Kliff",
+        "text": "Means someone told him exactly which page to take."
+      }
+    ]
+  },
+  {
+    "id": "2147483179",
+    "name": "Ulzok",
+    "region": "Hernand",
+    "place": "St. Halssius's House of Healing",
+    "crime": "Stealing from places of worship",
+    "mission": 4294965063,
+    "quest": "Bounty Notice - Ulzok",
+    "moment": "notice",
+    "why": "Ulzok robbed religious sites and was last seen at St. Halssius's House of Healing. His notice sits inside the longer quest “Tales of the Hernandian Residents”, so the start may need a different step.",
+    "lines": [
+      {
+        "id": "1",
+        "speaker": "Kliff",
+        "text": "Ulzok—robbing St. Halssius's House of Healing. What do they even have left there to steal?"
+      }
+    ]
+  },
+  {
+    "id": "2147483167",
+    "name": "Torfinn",
+    "region": "Pailune",
+    "place": "Pailune Ancient Mine Site Ruins",
+    "crime": "Forbidden research at an old mine",
+    "mission": 1000355,
+    "quest": "Bounty Notice - Torfinn",
+    "moment": "notice",
+    "why": "Torfinn's notice describes his lantern helmet and mask in detail but says only that he was “conducting illegal research” at the old mine.",
+    "lines": [
+      {
+        "id": "1",
+        "speaker": "Kliff",
+        "text": "Half a page on Torfinn's lantern helmet and mask, and three words on what he did—'conducting illegal research.' Never a good sign."
+      }
+    ]
+  },
+  {
+    "id": "2147483165",
+    "name": "Sigrid",
+    "region": "Pailune",
+    "place": "The Wolf's Molar Cave",
+    "crime": "Arson near the Wolf’s Molar Cave",
+    "mission": 1000356,
+    "quest": "Bounty Notice - Sigrid",
+    "moment": "after",
+    "why": "Sigrid is an arsonist from Pailune (the reward is halved if she arrives dead). Later on the road, Oongka reflects on the small personal things left in the ash after a fire.",
+    "lines": [
+      {
+        "id": "1",
+        "speaker": "Oongka",
+        "text": "That arsonist Sigrid—reminds me of what's left after a house burns. You always find the little things in the ash."
+      },
+      {
+        "id": "2",
+        "speaker": "Kliff",
+        "text": "What little things?"
+      },
+      {
+        "id": "3",
+        "speaker": "Oongka",
+        "text": "A buckle. A spoon. Things people only knew by the feel of them."
+      }
+    ]
+  },
+  {
+    "id": "2147483160",
+    "name": "Throk",
+    "region": "Pailune",
+    "place": "In the woods near the Pailune Floodgate",
+    "crime": "Stealing village dogs",
+    "mission": 1000357,
+    "quest": "Bounty Notice - Throk",
+    "moment": "handover",
+    "why": "Throk stole the villagers' dogs and ran with them as a vicious pack. Once he is handed over, Kliff thinks of getting the dogs back to their owners.",
+    "lines": [
+      {
+        "id": "1",
+        "speaker": "Kliff",
+        "text": "Throk's locked up. Now someone's got to round up all those stolen village dogs and figure out whose is whose."
+      }
+    ]
+  },
+  {
+    "id": "2147483168",
+    "name": "Rolf",
+    "region": "Pailune",
+    "place": "Cave of Truth in Eastern Pailune",
+    "crime": "Accused of killing a friend",
+    "mission": 1000358,
+    "quest": "Bounty Notice - Rolf",
+    "moment": "after",
+    "why": "Rolf killed a friend and fled in his nightclothes. Later on the road, Kliff and Oongka wonder how close the two men were.",
+    "lines": [
+      {
+        "id": "1",
+        "speaker": "Kliff",
+        "text": "[quietly] Rolf—the one who killed his own friend and ran off in his nightclothes. Makes you wonder how long they'd known each other."
+      },
+      {
+        "id": "2",
+        "speaker": "Oongka",
+        "text": "Long enough to open the door."
+      }
+    ]
+  },
+  {
+    "id": "2147483166",
+    "name": "Wolfe",
+    "region": "Pailune",
+    "place": "Volstein Ruins",
+    "crime": "Throwing filth at houses in a boar hide",
+    "mission": 1000359,
+    "quest": "Bounty Notice - Wolfe",
+    "moment": "load",
+    "why": "Wolfe threw filth at houses while wearing a boar hide, so he stinks. Kliff calms his horse as Wolfe goes onto its back.",
+    "lines": [
+      {
+        "id": "1",
+        "speaker": "Kliff",
+        "text": "[gently] Easy there. I know Wolfe reeks of filth and boar hide—I had him on my back first."
+      }
+    ]
+  },
+  {
+    "id": "2147483164",
+    "name": "Aera",
+    "region": "Pailune",
+    "place": "Valgrind Tomb",
+    "crime": "Robbing graves at Valgrind Tomb",
+    "mission": 1000360,
+    "quest": "Bounty Notice - Aera",
+    "moment": "after",
+    "why": "Aera robbed graves at Valgrind Tomb. Afterwards Kliff tells Oongka he wants to ride back past the tomb to check a name there.",
+    "lines": [
+      {
+        "id": "1",
+        "speaker": "Kliff",
+        "text": "After catching that grave robber Aera, I mean to ride back past Valgrind Tomb when we've got the time."
+      },
+      {
+        "id": "2",
+        "speaker": "Oongka",
+        "text": "Checking the stones?"
+      },
+      {
+        "id": "3",
+        "speaker": "Kliff",
+        "text": "Aye. There's a name there I want to make sure she didn't touch."
+      }
+    ]
+  },
+  {
+    "id": "2147483162",
+    "name": "Kronk",
+    "region": "Pailune",
+    "place": "North of Skoghorn",
+    "crime": "Poaching and mistreating animals",
+    "mission": 1000361,
+    "quest": "Bounty Notice - Kronk",
+    "moment": "pickup",
+    "why": "Kronk poached and abused animals north of Skoghorn. As Kliff lifts him, he thinks of the traps Kronk left behind.",
+    "lines": [
+      {
+        "id": "1",
+        "speaker": "Kliff",
+        "text": "[under his breath] Got you, Kronk. Just hope someone clears the rest of your poaching traps north of Skoghorn."
+      }
+    ]
+  },
+  {
+    "id": "2147483169",
+    "name": "Ivar",
+    "region": "Pailune",
+    "place": "Halbert Harpoonery",
+    "crime": "An escaped slave accused of killing his master",
+    "mission": 1000362,
+    "quest": "Bounty Notice - Ivar",
+    "moment": "after",
+    "why": "Ivar was a runaway slave wanted for killing his master. After turning him in, Damiane and Kliff admit the bounty notice left out Ivar's side of the story.",
+    "lines": [
+      {
+        "id": "1",
+        "speaker": "Damian",
+        "text": "Been thinking about Ivar—the runaway slave from the harpoonery. That notice had plenty to say about the dead master, nothing about how he treated him."
+      },
+      {
+        "id": "2",
+        "speaker": "Kliff",
+        "text": "There was a warrant out for murder. Doesn't mean it sat right."
+      },
+      {
+        "id": "3",
+        "speaker": "Damian",
+        "text": "No. It doesn't."
+      }
+    ]
+  },
+  {
+    "id": "2147483163",
+    "name": "Snaggle",
+    "region": "Pailune",
+    "place": "Mines of Silverwolf Mountain",
+    "crime": "Taking gold ore from a private mine",
+    "mission": 1000363,
+    "quest": "Bounty Notice - Snaggle",
+    "moment": "pickup",
+    "why": "Snaggle carries stolen gold ore on his head and a basketful on his back, so he is heavy when Kliff lifts him.",
+    "lines": [
+      {
+        "id": "1",
+        "speaker": "Kliff",
+        "text": "[strained] Ugh—Snaggle, you're half goblin, half stolen gold ore. Should've dumped your basket back at the mine."
+      }
+    ]
+  },
+  {
+    "id": "2147483161",
+    "name": "Sienna",
+    "region": "Pailune",
+    "place": "Near Whitedeer Ridge Cabin",
+    "crime": "Stealing Pailune relics",
+    "mission": 1000364,
+    "quest": "Bounty Notice - Sienna",
+    "moment": "after",
+    "why": "Sienna plundered Pailune's ancient relics. Later on the road, Oongka compares them to a cracked family bowl worth nothing to sell.",
+    "lines": [
+      {
+        "id": "1",
+        "speaker": "Oongka",
+        "text": "That goblin Sienna hauling off Pailune's old relics... my mother kept a cracked bowl on the shelf. Wouldn't let us touch it."
+      },
+      {
+        "id": "2",
+        "speaker": "Kliff",
+        "text": "Worth much?"
+      },
+      {
+        "id": "3",
+        "speaker": "Oongka",
+        "text": "Nothing to a thief. Her mother made it."
+      }
+    ]
+  },
+  {
+    "id": "2147483144",
+    "name": "Patrick",
+    "region": "Pailune",
+    "place": "City of Pailune",
+    "crime": "Picking pockets in Pailune",
+    "mission": 1000365,
+    "quest": "Bounty Notice - Patrick",
+    "moment": "handover",
+    "why": "Patrick's face is so red he looks constantly drunk. After turning him in, Kliff doubts anyone that drunk could pick pockets.",
+    "lines": [
+      {
+        "id": "1",
+        "speaker": "Kliff",
+        "text": "Patrick's face is red enough to pass for a drunk, alright—still takes a steady hand to pick pockets in Pailune."
+      }
+    ]
+  },
+  {
+    "id": "2147483143",
+    "name": "Jonathan",
+    "region": "Pailune",
+    "place": "City of Pailune",
+    "crime": "Picking pockets for sport",
+    "mission": 1000366,
+    "quest": "Bounty Notice - Jonathan",
+    "moment": "notice",
+    "why": "The quest log says Jonathan picks pockets “as a hobby”. Kliff dryly wishes he had chosen fishing instead.",
+    "lines": [
+      {
+        "id": "1",
+        "speaker": "Kliff",
+        "text": "Jonathan—picking pockets in Pailune 'as a hobby.' Man could've taken up fishing instead."
+      }
+    ]
+  },
+  {
+    "id": "2147483182",
+    "name": "Grull",
+    "region": "Demeniss",
+    "place": "Demeniss Central Square",
+    "crime": "Burgling abandoned houses",
+    "mission": 1000308,
+    "quest": "Bounty Notice - Grull",
+    "moment": "pickup",
+    "why": "Grull burgled abandoned houses and carried a net stuffed with household goods. Kliff says an empty house still has an owner.",
+    "lines": [
+      {
+        "id": "1",
+        "speaker": "Kliff",
+        "text": "An empty house doesn't mean nobody's coming back, Grull. And you're hauling half of Demeniss in that net."
+      }
+    ]
+  },
+  {
+    "id": "2147483195",
+    "name": "Fabrizio",
+    "region": "Demeniss",
+    "place": "Royal Hunting Grounds",
+    "crime": "Smuggling animals from the royal hunting grounds",
+    "mission": 1000309,
+    "quest": "Bounty Notice - Fabrizio",
+    "moment": "notice",
+    "why": "Fabrizio trafficked animals from the Royal Hunting Grounds while wearing a rabbit mask. Kliff notes he should stand out.",
+    "lines": [
+      {
+        "id": "1",
+        "speaker": "Kliff",
+        "text": "Fabrizio—smuggling animals out of the Royal Hunting Grounds in a rabbit mask. Should be easy enough to spot, unless he bolts first."
+      }
+    ]
+  },
+  {
+    "id": "2147483178",
+    "name": "Garth",
+    "region": "Demeniss",
+    "place": "Golden Plains",
+    "crime": "Kidnapping and murder",
+    "mission": 1000310,
+    "quest": "Bounty Notice - Garth",
+    "moment": "handover",
+    "why": "Garth kidnapped and murdered people on the Golden Plains. Once he is handed over, Kliff thinks of the families who still have to be told.",
+    "lines": [
+      {
+        "id": "1",
+        "speaker": "Kliff",
+        "text": "[low] Garth's in chains, for all the good it does. Someone still has to go tell the families."
+      }
+    ]
+  },
+  {
+    "id": "2147483189",
+    "name": "Selene",
+    "region": "Demeniss",
+    "place": "Church of West Demeniss",
+    "crime": "Extorting worshippers while dressed as a nun",
+    "mission": 1000311,
+    "quest": "Bounty Notice - Selene",
+    "moment": "after",
+    "why": "Selene extorted worshippers at the Church of West Demeniss while dressed as a nun. Afterwards Damiane contrasts Selene with the kindness of the church she remembers from childhood.",
+    "lines": [
+      {
+        "id": "1",
+        "speaker": "Damian",
+        "text": "Selene fleecing folk at the West Demeniss church in a nun's habit... makes me think of the first offering I ever gave. A button. I was six."
+      },
+      {
+        "id": "2",
+        "speaker": "Kliff",
+        "text": "Did they take it?"
+      },
+      {
+        "id": "3",
+        "speaker": "Damian",
+        "text": "They sewed it back onto my coat. Not like her lot."
+      }
+    ]
+  },
+  {
+    "id": "2147483185",
+    "name": "Cecil",
+    "region": "Demeniss",
+    "place": "Demeniss Circus",
+    "crime": "Using magic to cheat a circus audience",
+    "mission": 1000312,
+    "quest": "Bounty Notice - Cecil",
+    "moment": "notice",
+    "why": "Cecil, a circus trickster, is wanted for “using magic” during his performances. Kliff finds the charge amusing.",
+    "lines": [
+      {
+        "id": "1",
+        "speaker": "Kliff",
+        "text": "[amused] A bounty on Cecil at the Demeniss Circus for using real magic in his act. What did they want him to use, his sleeves?"
+      }
+    ]
+  },
+  {
+    "id": "2147483184",
+    "name": "Blair",
+    "region": "Demeniss",
+    "place": "Near the main gate of Demeniss Castle",
+    "crime": "Singing songs mocking the royal family",
+    "mission": 1000313,
+    "quest": "Bounty Notice - Blair",
+    "moment": "notice",
+    "why": "Blair sang songs mocking the royal family. Reading the notice, Kliff notes the crown paid to put Blair's name all over Demeniss.",
+    "lines": [
+      {
+        "id": "1",
+        "speaker": "Kliff",
+        "text": "Blair's songs mocking the royal family must've stung—the crown paid to nail his name all over Demeniss."
+      }
+    ]
+  },
+  {
+    "id": "2147483186",
+    "name": "Bo",
+    "region": "Demeniss",
+    "place": "Demeniss Port",
+    "crime": "Selling stolen goods at the port",
+    "mission": 1000314,
+    "quest": "Bounty Notice - Bo",
+    "moment": "handover",
+    "why": "Bo stole and fenced stolen goods at Demeniss Port. After turning him in, Kliff guesses some of it went back to its owners for a price.",
+    "lines": [
+      {
+        "id": "1",
+        "speaker": "Kliff",
+        "text": "Bo's off the docks. Bet half the goods he fenced at Demeniss Port went right back to the merchants he robbed—for a price."
+      }
+    ]
+  },
+  {
+    "id": "2147483176",
+    "name": "Ursula",
+    "region": "Demeniss",
+    "place": "Slopeseed Farm",
+    "crime": "Growing man-eating plants",
+    "mission": 1000316,
+    "quest": "Bounty Notice - Ursula",
+    "moment": "notice",
+    "why": "Ursula grows man-eating plants at Slopeseed Farm. Kliff grimaces at what she might be feeding them.",
+    "lines": [
+      {
+        "id": "1",
+        "speaker": "Kliff",
+        "text": "Ursula—growing man-eating plants out at Slopeseed Farm. I'd rather not find out what she's been feeding them."
+      }
+    ]
+  },
+  {
+    "id": "2147483171",
+    "name": "Helia",
+    "region": "Demeniss",
+    "place": "Bay of Abundance",
+    "crime": "Trafficking people near the bay",
+    "mission": 1000317,
+    "quest": "Bounty Notice - Helia",
+    "moment": "after",
+    "why": "Helia trafficked unsuspecting passersby near the Bay of Abundance. Afterwards Damiane thinks of the victims already taken and Kliff hopes the guards catch the ships.",
+    "lines": [
+      {
+        "id": "1",
+        "speaker": "Damian",
+        "text": "Helia's in a cell, Kliff, but she was snatching travellers right off the road near the Bay of Abundance. There'll be folk waiting at the docks for someone who never arrived."
+      },
+      {
+        "id": "2",
+        "speaker": "Kliff",
+        "text": "I told the constabulary to search the ships before they weigh anchor. It's all we can do."
+      }
+    ]
+  },
+  {
+    "id": "2147483198",
+    "name": "Rinaldo",
+    "region": "Demeniss",
+    "place": "City of Demeniss",
+    "crime": "Feigning poverty to con townsfolk",
+    "mission": 1000318,
+    "quest": "Bounty Notice - Rinaldo",
+    "moment": "after",
+    "why": "Rinaldo conned townsfolk in Demeniss by posing as a beggar. Later on the road, Oongka tells a dry story about a swindler like him.",
+    "lines": [
+      {
+        "id": "1",
+        "speaker": "Oongka",
+        "text": "That fake beggar Rinaldo in Demeniss reminds me of a man I gave my supper to once. Found him selling it round the corner."
+      },
+      {
+        "id": "2",
+        "speaker": "Kliff",
+        "text": "That bother you?"
+      },
+      {
+        "id": "3",
+        "speaker": "Oongka",
+        "text": "A little. He got more for it than I paid."
+      }
+    ]
+  },
+  {
+    "id": "2147483149",
+    "name": "Gunder",
+    "region": "Demeniss",
+    "place": "City of Demeniss",
+    "crime": "Picking pockets in Demeniss",
+    "mission": 1000319,
+    "quest": "Bounty Notice - Gunder",
+    "moment": "pickup",
+    "why": "Gunder is a pickpocket in Demeniss. As Kliff hoists him onto his shoulder, he checks that his own things are still on his belt.",
+    "lines": [
+      {
+        "id": "1",
+        "speaker": "Kliff",
+        "text": "[muttering] Gunder's got quick fingers... Purse. Knife. Keys. Still there."
+      }
+    ]
+  },
+  {
+    "id": "2147483148",
+    "name": "Henrik",
+    "region": "Demeniss",
+    "place": "City of Demeniss",
+    "crime": "Picking pockets in Demeniss",
+    "mission": 1000320,
+    "quest": "Bounty Notice - Henrik",
+    "moment": "ride",
+    "why": "Henrik is a Demeniss pickpocket. Riding back with him tied on the horse, Kliff stays wary of his hands near the saddlebags.",
+    "lines": [
+      {
+        "id": "1",
+        "speaker": "Kliff",
+        "text": "Keep your hands tied behind you, Henrik. One pickpocket on my horse is already too close to my saddlebags."
+      }
+    ]
+  },
+  {
+    "id": "2147483147",
+    "name": "Aksel",
+    "region": "Demeniss",
+    "place": "City of Demeniss",
+    "crime": "Picking pockets in a red hat",
+    "mission": 1000321,
+    "quest": "Bounty Notice - Aksel",
+    "moment": "notice",
+    "why": "Aksel is known by his red hat and long hair. Kliff expects the hat to come off as soon as the notices go up.",
+    "lines": [
+      {
+        "id": "1",
+        "speaker": "Kliff",
+        "text": "Aksel—pickpocket in a red hat with long hair. Now that these notices are up, I'll start by looking for a man without a hat."
+      }
+    ]
+  },
+  {
+    "id": "2147483188",
+    "name": "Elara",
+    "region": "Delesyia",
+    "place": "Benus Bandit Camp",
+    "crime": "Robbing people too drunk to notice",
+    "mission": 1000333,
+    "quest": "Bounty Notice - Elara",
+    "moment": "after",
+    "why": "Elara robbed drunks near Benus Bandit Camp. Afterwards Damiane teases Kliff about how fast he spends his coin at a tavern.",
+    "lines": [
+      {
+        "id": "1",
+        "speaker": "Damian",
+        "text": "You know, Kliff, if Elara had caught you after a night at the tavern, she'd have gone home empty-handed."
+      },
+      {
+        "id": "2",
+        "speaker": "Kliff",
+        "text": "That so?"
+      },
+      {
+        "id": "3",
+        "speaker": "Damian",
+        "text": "She only robs drunks with coin left. You spend it all on the first round."
+      }
+    ]
+  },
+  {
+    "id": "2147483180",
+    "name": "Sigor",
+    "region": "Delesyia",
+    "place": "Near Tinkerton",
+    "crime": "Relieving himself in the street",
+    "mission": 1000334,
+    "quest": "Bounty Notice - Sigor",
+    "moment": "load",
+    "why": "Sigor is wanted for urinating in the streets near Tinkerton. Kliff warns him about the saddle as he loads him onto the horse.",
+    "lines": [
+      {
+        "id": "1",
+        "speaker": "Kliff",
+        "text": "[dryly] Public nuisance, Sigor? You hold it till we reach the guards, or I'm making you wash this saddle yourself."
+      }
+    ]
+  },
+  {
+    "id": "2147483173",
+    "name": "Duran",
+    "region": "Delesyia",
+    "place": "Delesyia Dyehouse",
+    "crime": "Making illicit mixtures near the dyehouse",
+    "mission": 1000335,
+    "quest": "Bounty Notice - Duran",
+    "moment": "handover",
+    "why": "Duran brewed illicit substances near the Delesyia Dyehouse. After turning him in, Kliff wonders which of his bottles the guards will keep.",
+    "lines": [
+      {
+        "id": "1",
+        "speaker": "Kliff",
+        "text": "Duran's turned in. Still wonder which of those dyehouse bottles the guards are logging as evidence—and which ones they're keeping."
+      }
+    ]
+  },
+  {
+    "id": "2147483181",
+    "name": "Borzak",
+    "region": "Delesyia",
+    "place": "Fullharvest Farm",
+    "crime": "Stealing crops from villagers",
+    "mission": 1000336,
+    "quest": "Bounty Notice - Borzak",
+    "moment": "after",
+    "why": "Borzak stole crops from Fullharvest Farm. Later on the road, Oongka asks how much grain was taken, to tell whether he was starving or supplying a buyer.",
+    "lines": [
+      {
+        "id": "1",
+        "speaker": "Oongka",
+        "text": "That orc Borzak stealing crops at Fullharvest Farm—did the guards say how much grain he took?"
+      },
+      {
+        "id": "2",
+        "speaker": "Kliff",
+        "text": "Didn't ask. Why?"
+      },
+      {
+        "id": "3",
+        "speaker": "Oongka",
+        "text": "A sack feeds a hungry man. A wagon means there's a buyer behind him."
+      }
+    ]
+  },
+  {
+    "id": "2147483196",
+    "name": "Giovanni",
+    "region": "Delesyia",
+    "place": "Eastern Hills",
+    "crime": "Taking Delesyian machinery",
+    "mission": 1000337,
+    "quest": "Bounty Notice - Giovanni",
+    "moment": "pickup",
+    "why": "Giovanni is a plump outlaw last seen with two stolen Delesyian machines. Kliff complains about his weight as he lifts him.",
+    "lines": [
+      {
+        "id": "1",
+        "speaker": "Kliff",
+        "text": "[strained] Ugh—stealing two Delesyian machines, Giovanni? Couldn't you have been a jewel thief instead?"
+      }
+    ]
+  },
+  {
+    "id": "2147483175",
+    "name": "Morga",
+    "region": "Delesyia",
+    "place": "Blue Thicket",
+    "crime": "Growing prohibited herbs",
+    "mission": 1000338,
+    "quest": "Bounty Notice - Morga",
+    "moment": "after",
+    "why": "Morga grew prohibited herbs in the Blue Thicket. Afterwards Damiane jokes that the notice should have shown a picture of the herb.",
+    "lines": [
+      {
+        "id": "1",
+        "speaker": "Damian",
+        "text": "You know what bothered me about Morga's bounty notice? They banned her herbs at Blue Thicket, didn't even draw a picture of the leaf."
+      },
+      {
+        "id": "2",
+        "speaker": "Kliff",
+        "text": "Thinking of taking up gardening?"
+      },
+      {
+        "id": "3",
+        "speaker": "Damian",
+        "text": "Thinking of what I've been throwing in our stew."
+      }
+    ]
+  },
+  {
+    "id": "2147483170",
+    "name": "Lilith",
+    "region": "Delesyia",
+    "place": "Sanctum of Devotion",
+    "crime": "Attempted arson near the sanctum",
+    "mission": 1000339,
+    "quest": "Bounty Notice - Lilith",
+    "moment": "notice",
+    "why": "Lilith and her husband Talgrim tried to start a forest fire near the Sanctum of Devotion. The notice says she travels with him, so Kliff looks for two sets of tracks.",
+    "lines": [
+      {
+        "id": "1",
+        "speaker": "Kliff",
+        "text": "Lilith—tried to set a forest fire near the Sanctum of Devotion, and travels with her husband. Better watch for two sets of tracks."
+      }
+    ]
+  },
+  {
+    "id": "2147483183",
+    "name": "Zelia",
+    "region": "Delesyia",
+    "place": "Marni Park",
+    "crime": "Vandalising the gardens at Marni Park",
+    "mission": 1000340,
+    "quest": "Bounty Notice - Zelia",
+    "moment": "notice",
+    "why": "Zelia vandalised the gardens at Marni Park while carrying pruning shears and a pickaxe. Kliff remarks on her tools.",
+    "lines": [
+      {
+        "id": "1",
+        "speaker": "Kliff",
+        "text": "Zelia—wrecked the gardens at Marni Park with pruning shears and a pickaxe. Sounds like a gardener with a grudge."
+      }
+    ]
+  },
+  {
+    "id": "2147483172",
+    "name": "Talgrim",
+    "region": "Delesyia",
+    "place": "Sanctum of Devotion",
+    "crime": "Attempted arson near the sanctum",
+    "mission": 1000341,
+    "quest": "Bounty Notice - Talgrim",
+    "moment": "ride",
+    "why": "Talgrim, Lilith's husband, tried to start a forest fire near the Sanctum of Devotion. Riding back with him on the horse, Kliff warns how fast fire spreads in dry brush.",
+    "lines": [
+      {
+        "id": "1",
+        "speaker": "Kliff",
+        "text": "One spark in dry brush near the Sanctum, Talgrim, and the whole valley goes up. You're lucky the guards are getting you instead of the farmers."
+      }
+    ]
+  },
+  {
+    "id": "2147483146",
+    "name": "Brooks",
+    "region": "Delesyia",
+    "place": "City of Delesyia",
+    "crime": "Picking pockets in the city",
+    "mission": 1000342,
+    "quest": "Bounty Notice - Brooks",
+    "moment": "pickup",
+    "why": "Brooks is a pickpocket in Delesyia. As Kliff lifts him, he remembers having his own purse cut once.",
+    "lines": [
+      {
+        "id": "1",
+        "speaker": "Kliff",
+        "text": "Another pickpocket, Brooks. Last time somebody cut my purse, I lost the coin and kept the hole."
+      }
+    ]
+  },
+  {
+    "id": "2147483145",
+    "name": "Obyss",
+    "region": "Delesyia",
+    "place": "City of Delesyia",
+    "crime": "Picking the pockets of the wealthy",
+    "mission": 1000343,
+    "quest": "Bounty Notice - Obyss",
+    "moment": "after",
+    "why": "The quest log says Obyss targets only the wealthy in Delesyia. Afterwards Damiane teases Kliff about not having enough coin to interest him.",
+    "lines": [
+      {
+        "id": "1",
+        "speaker": "Damian",
+        "text": "Obyss only picked pockets of the wealthy in Delesyia, the notice said."
+      },
+      {
+        "id": "2",
+        "speaker": "Kliff",
+        "text": "How much coin counts as wealthy?"
+      },
+      {
+        "id": "3",
+        "speaker": "Damian",
+        "text": "[teasing] Relax, Kliff. Your purse was never in danger."
+      }
+    ]
+  },
+  {
+    "id": "2147483155",
+    "name": "Caesar",
+    "region": "Tommaso",
+    "place": "Sandshift Village",
+    "crime": "Trading in captives at Sandshift Village",
+    "mission": 1001174,
+    "quest": "Bounty Notice - Caesar",
+    "moment": "after",
+    "why": "Caesar traded slaves and dragged his captives behind his hyena near Sandshift Village. Afterwards Oongka wants to go back along the road to check for anyone left behind.",
+    "lines": [
+      {
+        "id": "1",
+        "speaker": "Oongka",
+        "text": "That slaver Caesar—dragging captives behind a hyena out near Sandshift. How far do you think he dragged them?"
+      },
+      {
+        "id": "2",
+        "speaker": "Kliff",
+        "text": "Too far."
+      },
+      {
+        "id": "3",
+        "speaker": "Oongka",
+        "text": "[quietly] Next time we're near that road, I'm walking it back to check."
+      }
+    ]
+  },
+  {
+    "id": "2147483152",
+    "name": "Barrick",
+    "region": "Tommaso",
+    "place": "Sunbaked Peak",
+    "crime": "Trading in human hide",
+    "mission": 1001175,
+    "quest": "Bounty Notice - Barrick",
+    "moment": "notice",
+    "why": "Barrick made and sold leather from human skin near Sunbaked Peak and employs hired guards. Kliff reacts with quiet disgust while reading the notice.",
+    "lines": [
+      {
+        "id": "1",
+        "speaker": "Kliff",
+        "text": "[hushed] Barrick... tanning and trading human hide near Sunbaked Peak. Had to read that twice to believe it. And he's got hired guards."
+      }
+    ]
+  },
+  {
+    "id": "2147483151",
+    "name": "Sigrun",
+    "region": "Tommaso",
+    "place": "Sovereign Wastes",
+    "crime": "Offering stranded travellers a ride to abduct them",
+    "mission": 1001176,
+    "quest": "Bounty Notice - Sigrun",
+    "moment": "after",
+    "why": "Sigrun offered lost travellers in the Sovereign Wastes a wagon ride to kidnap them. Afterwards Damiane and Kliff admit they would have climbed in too.",
+    "lines": [
+      {
+        "id": "1",
+        "speaker": "Damian",
+        "text": "That woman Sigrun out in the Sovereign Wastes—offering lost travellers a wagon ride just to kidnap them. Out in that heat, if a wagon stopped for me, I'd climb in."
+      },
+      {
+        "id": "2",
+        "speaker": "Kliff",
+        "text": "So would I. That's why she caught so many."
+      }
+    ]
+  },
+  {
+    "id": "2147483159",
+    "name": "Tarik",
+    "region": "Tommaso",
+    "place": "Urdavah",
+    "crime": "Extorting followers in a pilgrim’s guise",
+    "mission": 1001177,
+    "quest": "Bounty Notice - Tarik",
+    "moment": "handover",
+    "why": "Tarik posed as a humble pilgrim in Urdavah and stole his followers' valuables. After turning him in, Kliff remarks on where all the charity ended up.",
+    "lines": [
+      {
+        "id": "1",
+        "speaker": "Kliff",
+        "text": "Tarik's done playing humble pilgrim in Urdavah. Funny how all that charity kept finding its way into one man's pocket."
+      }
+    ]
+  },
+  {
+    "id": "2147483158",
+    "name": "Zahir",
+    "region": "Tommaso",
+    "place": "Arcosa",
+    "crime": "Burgling unoccupied homes",
+    "mission": 1001178,
+    "quest": "Bounty Notice - Zahir",
+    "moment": "notice",
+    "why": "Zahir breaks into unoccupied homes in Arcosa. Reading the notice, Kliff realises he must watch the houses first.",
+    "lines": [
+      {
+        "id": "1",
+        "speaker": "Kliff",
+        "text": "Zahir—only hits empty houses in Arcosa. Means he's been watching the doors, waiting for the last person to step out."
+      }
+    ]
+  },
+  {
+    "id": "2147483154",
+    "name": "Brogar",
+    "region": "Tommaso",
+    "place": "Varnia",
+    "crime": "Stealing from market stalls",
+    "mission": 1001179,
+    "quest": "Bounty Notice - Brogar",
+    "moment": "pickup",
+    "why": "Brogar stole goods from the Varnia market. As Kliff lifts him, he expects the stallholders to ask about their stock first.",
+    "lines": [
+      {
+        "id": "1",
+        "speaker": "Kliff",
+        "text": "Got you, Brogar. First thing the stallholders in Varnia are going to ask is whether I brought their goods back too."
+      }
+    ]
+  },
+  {
+    "id": "2147483153",
+    "name": "Varka",
+    "region": "Tommaso",
+    "place": "Muiquun",
+    "crime": "Selling illegal arena tickets",
+    "mission": 1001180,
+    "quest": "Bounty Notice - Varka",
+    "moment": "load",
+    "why": "Varka sold illegal arena tickets in Muiquun while wearing a wooden signboard around his neck. Loading him onto the horse, Kliff mocks how easy he made it.",
+    "lines": [
+      {
+        "id": "1",
+        "speaker": "Kliff",
+        "text": "[dryly] Up you go, Varka. Selling fake arena tickets with a wooden signboard round your neck—you practically asked the guards to find you."
+      }
+    ]
+  },
+  {
+    "id": "2147483157",
+    "name": "Hakim",
+    "region": "Tommaso",
+    "place": "Near the Rocky Creek Hearth",
+    "crime": "Poisoning the river",
+    "mission": 1001181,
+    "quest": "Bounty Notice - Hakim",
+    "moment": "after",
+    "why": "Hakim poisoned the Red River. After he is handed over, Oongka asks whether anyone has warned the villages downstream.",
+    "lines": [
+      {
+        "id": "1",
+        "speaker": "Oongka",
+        "text": "That man Hakim—dumping poison into the Red River. Has anyone ridden downstream to warn the next village?"
+      },
+      {
+        "id": "2",
+        "speaker": "Kliff",
+        "text": "The guards said they sent riders. Still, we should check the riverbanks when we pass."
+      }
+    ]
+  },
+  {
+    "id": "2147483142",
+    "name": "Frank",
+    "region": "Tommaso",
+    "place": "City of Tommaso",
+    "crime": "Picking pockets in Tommaso",
+    "mission": 1001182,
+    "quest": "Bounty Notice - Frank",
+    "moment": "ride",
+    "why": "Frank is a Tommaso pickpocket. Riding back with him tied on the horse, Kliff tells him to stop fidgeting.",
+    "lines": [
+      {
+        "id": "1",
+        "speaker": "Kliff",
+        "text": "Quit squirming back there, Frank. You're tied up—only pockets you're picking in Tommaso now are your own."
+      }
+    ]
+  },
+  {
+    "id": "2147483141",
+    "name": "Broll",
+    "region": "Tommaso",
+    "place": "City of Tommaso",
+    "crime": "Picking pockets in Tommaso",
+    "mission": 1001183,
+    "quest": "Bounty Notice - Broll",
+    "moment": "after",
+    "why": "Broll's notice describes him as worn down and broken. Afterwards Oongka offers his share of the bounty so the guards feed him.",
+    "lines": [
+      {
+        "id": "1",
+        "speaker": "Oongka",
+        "text": "That pickpocket Broll in Tommaso... he looked worn down to the bone. Hungry."
+      },
+      {
+        "id": "2",
+        "speaker": "Kliff",
+        "text": "Aye. Looked like he'd barely eaten in days."
+      },
+      {
+        "id": "3",
+        "speaker": "Oongka",
+        "text": "Keep my share of his bounty. See the guards actually feed him."
+      }
+    ]
+  },
+  {
+    "id": "2147483156",
+    "name": "Nabila",
+    "region": "Tommaso",
+    "place": "Muiquun",
+    "crime": "Fixing prices and intimidating merchants",
+    "mission": 1000575,
+    "quest": "Name on the Bounty Notice",
+    "moment": "after",
+    "why": "Nabila's notice belongs to the separate quest “Town of Outlaws” (“Name on the Bounty Notice”). She formed a gang, fixed market prices in Muiquun and dragged merchants out at night. Afterwards Damiane and Kliff talk about how she controlled the stalls.",
+    "lines": [
+      {
+        "id": "1",
+        "speaker": "Damian",
+        "text": "You noticed how every stall in Muiquun was charging the exact same price before we took Nabila in?"
+      },
+      {
+        "id": "2",
+        "speaker": "Kliff",
+        "text": "Saves you haggling."
+      },
+      {
+        "id": "3",
+        "speaker": "Damian",
+        "text": "Not when it's her gang dragging merchants out behind the market at night to set the price."
+      }
+    ]
+  }
+]

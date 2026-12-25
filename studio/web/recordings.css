@@ -1,0 +1,136 @@
+/* CDBanter Studio: the Packs page (recordings.js). Only what is special to this page; buttons, fields, notices, the
+   list on the left, the editor column, the group names and "where a line is used" come from style.css (see STYLE.md). */
+.recp-muted { color: var(--text-2); font-size: 13.5px; line-height: 1.5; }
+.recp-meta { color: var(--text-3); font-size: var(--fs-sm); white-space: nowrap; }
+.recp-meta.ok-text { color: var(--ok); }
+.recp-meta.warn-text { color: var(--warn); }
+.recp-hidden { display: none; }
+.recp-spacer { flex: 1; }
+.recp-row { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; }
+.recp-row label, .recp-inline { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--text-2); }
+
+/* the list of packs on the left: CDBanter's, yours, then installing and translating (for every pack) */
+.citem.pk { grid-template-columns: auto minmax(0, 1fr) auto; }
+.citem.pk.off .n { text-decoration: none; color: var(--text-2); }
+.citem.pk.off .citem-icon { opacity: .6; }
+
+/* "How it fits together": the four things, smallest first, then the three ways a line plays */
+.fit { display: grid; gap: 14px; padding: 0 0 20px; border-bottom: 1px solid var(--border); }
+.fit:not(.open) { padding-bottom: 10px; }
+.fit-head { justify-self: start; display: inline-flex; align-items: center; gap: 8px; padding: 4px 0; border: 0; background: none; color: var(--text-2); font: inherit; cursor: pointer; }
+.fit-head:hover { color: var(--text); }
+.fit-head > .ico { width: 14px; height: 14px; transition: transform var(--t-med) var(--ease); }
+.fit.open .fit-head > .ico { transform: rotate(90deg); }
+.fit-closed { text-transform: none; }
+.fit-head .eyebrow { line-height: 16px; }
+.fit-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.fit-steps li { position: relative; display: grid; gap: 6px; align-content: start; padding: 2px 20px; border-left: 1px solid var(--border); min-width: 0; }
+.fit-steps li:first-child { padding-left: 0; border-left: 0; }
+.fit-arrow { position: absolute; left: -8px; top: 3px; width: 15px !important; height: 15px !important; color: var(--text-3); background: var(--surface); }
+.fit-name { display: inline-flex; align-items: center; gap: 7px; font-weight: 600; font-size: 14px; color: var(--text); }
+.fit-name > .ico { color: var(--text-3); }
+.fit-text { font-size: var(--fs-sm); line-height: 1.5; color: var(--text-2); }
+.fit-ways { display: grid; gap: 6px; }
+.fit-ways ol { margin: 0; padding-left: 20px; display: grid; gap: 3px; font-size: var(--fs-sm); line-height: 1.5; color: var(--text-2); }
+.fit-ways b { font-weight: 600; color: var(--text); }
+
+/* a part of the pack (conversations, rotations, drawn areas): one row each, linking to where it is edited */
+.card > h3 > .ico { width: 18px; height: 18px; color: var(--text-3); }
+.plist { display: grid; }
+.prow { display: flex; align-items: center; gap: 10px; padding: 7px 8px; margin: 0 -8px; border-radius: var(--r-md); color: var(--text); text-decoration: none; min-width: 0; }
+.prow + .prow { border-top: 1px solid var(--border); border-radius: 0; }
+.prow > .ico { color: var(--text-3); }
+.prow-n { flex: 0 1 auto; max-width: 62%; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.prow-sub { flex: 1 1 0; min-width: 0; font-size: var(--fs-sm); color: var(--text-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.prow .prow-go { opacity: 0; transition: opacity var(--t-fast); }
+.prow:hover { background: var(--hover); }
+.prow:hover .prow-n { color: var(--accent-ink); }
+.prow:hover .prow-go, .prow:focus-visible .prow-go { opacity: 1; }
+.prow.off .prow-n { color: var(--text-3); text-decoration: line-through; }
+
+/* adding lines: who says new lines, then the drop area */
+.recp-add { display: grid; gap: 12px; }
+.recp-drop {
+  border: 1.5px dashed var(--border-strong); border-radius: var(--r-lg); padding: 26px 20px; text-align: center; cursor: pointer;
+  display: flex; flex-direction: column; gap: 6px; align-items: center; background: var(--surface-2);
+  transition: border-color var(--t-fast), background-color var(--t-fast);
+}
+.recp-drop > .ico { width: 26px; height: 26px; color: var(--accent-ink); margin-bottom: 4px; }
+.recp-drop b { font-size: 15px; }
+.recp-drop .recp-muted { max-width: 64ch; }
+.recp-drop:hover, .recp-drop.over { border-color: var(--accent-ink); background: var(--accent-soft); }
+.recp-uploads { display: flex; flex-direction: column; gap: 0; font-size: 13px; }
+.recp-uploads:empty { display: none; }
+.recp-upload { padding: 6px 0 6px 16px; position: relative; color: var(--text-2); border-top: 1px solid var(--border); }
+.recp-upload:first-child { border-top: 0; }
+.recp-upload::before { content: ""; position: absolute; left: 2px; top: 12px; width: 6px; height: 6px; border-radius: 50%; background: var(--warn); }
+.recp-upload b { color: var(--text); font-weight: 600; }
+.recp-upload.ok::before { background: var(--ok); }
+.recp-upload.bad { color: var(--bad); }
+.recp-upload.bad::before { background: var(--bad); }
+
+/* the lines of a pack */
+.recp-list { display: flex; flex-direction: column; }
+.recp-empty { padding: 28px 0; }
+.recp-item { display: grid; gap: 10px; padding: 16px 0 14px; border-top: 1px solid var(--border); min-width: 0; }
+.recp-list > .recp-item:first-child { border-top: 0; }
+.recp-name {
+  font: 600 15px/1 var(--font-sans); width: 240px; max-width: 100%; flex: 0 1 240px; min-width: 120px;
+  border-color: transparent !important; background: transparent !important; padding: 0 8px; margin-left: -6px;
+}
+.recp-name:not([readonly]):hover { border-color: var(--border-strong) !important; }
+.recp-name:not([readonly]):focus { background: var(--surface-2) !important; border-color: var(--accent-ink) !important; }
+.recp-name[readonly]:focus { box-shadow: none !important; }
+.recp-item .spk select { width: 140px; }
+.recp-move { height: var(--h-sm); font-size: var(--fs-sm); max-width: 170px; }
+.recp-caprow { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 8px 12px; align-items: start; }
+.recp-caprow > label { grid-column: 2; }
+.recp-caption { font: 400 16.5px/1.45 var(--font-serif) !important; min-height: 64px !important; }
+.recp-caprow > .recp-caption { grid-column: 2; }
+.recp-item.ro .recp-caption, .recp-item.ro .recp-lang textarea { background: transparent; resize: none; }
+.recp-tools { padding-left: 56px; }
+.recp-use { display: grid; gap: 8px; padding-left: 56px; }
+.recp-item.flash { background: var(--sel); box-shadow: 0 0 0 10px var(--sel); border-radius: var(--r-sm); }
+.recp-tools .btn.ghost { padding-left: 6px; }
+.recp-tools .btn .ico { transition: transform var(--t-med) var(--ease); }
+.recp-tools .btn.open .ico { transform: rotate(90deg); }
+.recp-langs { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px 16px; padding: 4px 0 6px 56px; }
+.recp-lang { display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+.recp-lang textarea { min-height: 36px; font: 400 15px/1.4 var(--font-serif); }
+.recp-langname { display: flex; gap: 8px; align-items: center; color: var(--text-2); font-weight: 600; font-size: 12.5px; }
+.recp-auto { font: 550 var(--fs-xs)/1 var(--font-sans); padding: 3px 6px; border-radius: var(--r-sm); background: var(--warn-soft); color: var(--warn); }
+.recp-checks { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13.5px; }
+.recp-checks label { display: inline-flex; align-items: center; gap: 7px; cursor: pointer; color: var(--text); }
+
+/* installing: one block per mod folder */
+.plan-folders { display: grid; gap: 12px; }
+.plan-folder { padding: 10px 14px; border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface-2); }
+.plan-folder ul { margin: 6px 0 0; padding-left: 20px; line-height: 1.7; color: var(--text-2); }
+
+/* adding a pack: a small dialog */
+.modal.dialog { max-width: 600px; inset: 12vh 24px auto; max-height: calc(100vh - 24vh); display: flex; flex-direction: column; }
+.modal.dialog > header { flex: none; }
+.modal.dialog > .body { overflow: auto; padding: 18px 20px 20px; display: grid; gap: 14px; align-content: start; }
+.modal.dialog p { margin: 0; line-height: 1.55; }
+.choice-rows { display: grid; gap: 12px; }
+.choice-rows > div { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 12px; align-items: center; }
+.choice-rows .hint { max-width: none; }
+.problems { margin: 0; padding-left: 20px; display: grid; gap: 4px; font-size: 13.5px; color: var(--text-2); line-height: 1.5; }
+
+@media (max-width: 1279px) {
+  .fit-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 16px; }
+  .fit-steps li:nth-child(3) { padding-left: 0; border-left: 0; }
+  .fit-steps li:nth-child(3) .fit-arrow { display: none; }
+}
+@media (max-width: 999px) {
+  .recp-caprow { grid-template-columns: minmax(0, 1fr); }
+  .recp-caprow > label, .recp-caprow > .recp-caption { grid-column: 1; }
+  .recp-tools, .recp-langs, .recp-use { padding-left: 0; }
+  .prow-sub { display: none; }
+  .prow-n { max-width: none; flex: 1 1 auto; }
+}
+@media (max-width: 820px) {
+  .recp-name { flex: 1 1 140px; }
+  .choice-rows > div { grid-template-columns: minmax(0, 1fr); }
+  .modal.dialog { inset: 8px; max-height: calc(100vh - 16px); }
+}

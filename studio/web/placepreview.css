@@ -1,0 +1,94 @@
+/* CDBanter Studio: the map previews of places (placepreview.js): next to a place or drawn-area picker, "Where this can
+   play", and what a preview shows on the Map page. Tokens and rules: STYLE.md. */
+
+/* The map picture keeps its parchment and sea colours in both themes, so what is drawn on it keeps one set of colours:
+   crimson for picked places and the edge a start watches, green for "it can play here", dark ink for "inside none of these"
+   and for the place under the mouse. Names on the map use the page's text colours, like the Map page. */
+:root { --map-pick: #a3192f; --map-ok: #2b7346; --map-ink: #1f1a17; --map-land: #cbbe9e; }
+
+/* a picker with its preview beside it; narrow: the preview above, so the open list never covers it */
+.pp-pair { container-type: inline-size; min-width: 0; }
+.pp-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 34%); gap: var(--sp-3); align-items: start; }
+.pp-pick { min-width: 0; }
+@container (max-width: 560px) {
+  .pp-grid { grid-template-columns: minmax(0, 1fr); }
+  .pp-grid > .pp { order: -1; }
+}
+.pp { display: grid; gap: var(--sp-1); min-width: 0; }
+.pp-map {
+  position: relative; height: 196px; min-width: 0; overflow: hidden; cursor: pointer;
+  background: var(--surface-3); border: 1px solid var(--border); border-radius: var(--r-md);
+}
+.pp-map.none { cursor: default; }
+.pp-map canvas { display: block; position: absolute; left: 0; top: 0; }
+.pp-map:focus-within, .pp-map:hover { border-color: var(--border-strong); }
+.pp-open { position: absolute; right: 6px; top: 6px; background: var(--surface-2); box-shadow: var(--shadow-pop); }
+.pp-busy { position: absolute; left: 8px; top: 8px; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--text-3); border-right-color: transparent; animation: spin .8s linear infinite; }
+.pp-cap { color: var(--text-2); line-height: 1.4; overflow-wrap: anywhere; }
+.pp-cap.err { color: var(--bad); }
+
+/* "Where this can play" */
+.playwhere { container-type: inline-size; }
+.playwhere .pw-text { margin: 0 0 var(--sp-3); }
+.pw-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(200px, 30%); gap: var(--sp-4); align-items: start; }
+.pw-map { height: 300px; }
+.pw-side { display: grid; gap: var(--sp-2); align-content: start; justify-items: start; min-width: 0; }
+.pw-legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; color: var(--text-2); }
+.pw-legend li { display: flex; gap: 8px; align-items: center; }
+.pw-legend .sw { flex: none; width: 18px; height: 14px; border-radius: 2px; background-color: var(--map-land); }  /* a small piece of the map */
+.pw-legend .sw.ok { background-image: linear-gradient(color-mix(in srgb, var(--map-ok) 30%, transparent), color-mix(in srgb, var(--map-ok) 30%, transparent)); border: 2px solid var(--map-ok); }
+.pw-legend .sw.out { border: 2px solid var(--map-ink); background-image: repeating-linear-gradient(135deg, var(--map-ink) 0 1.5px, transparent 1.5px 5px); }
+.pw-legend .sw.edge { border: 2px solid var(--map-pick); }
+.pw-legend .sw.apart { border: 2px solid var(--map-ink); }
+.pw-legend .sw.dot { width: 10px; height: 10px; border-radius: 50%; background: var(--map-ok); margin: 0 4px; box-shadow: 0 0 0 2px var(--map-land); }
+@container (max-width: 620px) {
+  .pw-body { grid-template-columns: minmax(0, 1fr); }
+  .pw-map { height: 240px; }
+}
+
+/* on the Map page: the places a preview sent there */
+.mshow {
+  position: absolute; left: 50%; transform: translateX(-50%); bottom: 56px; display: flex; gap: 8px; align-items: center;
+  max-width: calc(100% - 24px); padding: 4px 4px 4px 12px; background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: var(--r-lg); box-shadow: var(--shadow-pop); color: var(--text-2);
+}
+.mshow b { color: var(--text); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+
+/* inline map picker for "Coming near a spot on the map" */
+.spotpick { display: grid; gap: var(--sp-2); margin-top: var(--sp-2); max-width: 720px; }
+.spotpick-bar { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+.spotpick-find { position: relative; flex: 1 1 200px; min-width: 170px; }
+.spotpick-find input { width: 100%; }
+.spotpick-hits {
+  position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: 30;
+  background: var(--surface-2); border: 1px solid var(--border-strong); border-radius: var(--r-md);
+  box-shadow: var(--shadow-pop); max-height: 220px; overflow-y: auto; padding: 4px;
+  display: grid; gap: 2px;
+}
+.spotpick-hits button {
+  display: flex; justify-content: space-between; align-items: baseline; gap: var(--sp-2);
+  width: 100%; text-align: left; background: transparent; border: 0; border-radius: var(--r-sm);
+  padding: 5px 8px; color: var(--text); cursor: pointer; font: inherit;
+}
+.spotpick-hits button:hover { background: var(--surface-3); }
+.spotpick-tools { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.spotpick-seg { display: inline-flex; gap: 2px; margin-right: 4px; }
+.spotpick-map {
+  position: relative; height: 260px; min-width: 0; overflow: hidden; cursor: crosshair;
+  background: var(--surface-3); border: 1px solid var(--border); border-radius: var(--r-md);
+  touch-action: none; user-select: none;
+}
+.spotpick-map.ro { cursor: grab; }
+.spotpick-map.drag { cursor: grabbing; }
+.spotpick-map:focus-within, .spotpick-map:hover { border-color: var(--border-strong); }
+.spotpick-map canvas { display: block; position: absolute; left: 0; top: 0; }
+.spotpick-pill {
+  position: absolute; left: 8px; bottom: 8px; max-width: calc(100% - 16px);
+  padding: 3px 8px; border-radius: var(--r-sm); pointer-events: none;
+  background: color-mix(in srgb, var(--surface-2) 88%, transparent);
+  border: 1px solid var(--border); color: var(--text-2);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.spotpick-foot { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+
+@media (prefers-reduced-motion: reduce) { .pp-busy { animation-duration: 1.6s; } }
