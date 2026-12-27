@@ -1,0 +1,1480 @@
+{
+ "note": "The one description of what can start a dialogue (triggers), what must be true (conditions) and the game settings. The page, the checks when saving and the scripts all read this file. 'needs' is the word the plugin lists in state.json 'supports' when it can really do it ({field} is replaced by that field's value). Field types: number, bool, choice, speakers (Kliff / Oongka / Damian), keys (game keys from a catalogue: quest, mission, knowledge, region; memory = Visione memories, whose keys are the game's scene names, not numbers), bosses (bosses from the game's Bosses book, each {\"boss\": key, \"fight\": which fight when it has several}; the web tool turns them into the quest steps that mark each defeat before the plugin reads them), flags (names you make up), areas (ids of areas drawn on the Map tab), choices (any of a fixed list of options: 'optionsFrom' names the list, weatherKinds, dayPhases or temperatureStages), timewindow ({\"from\": \"HH:MM\", \"to\": \"HH:MM\"} on the game's clock). 'group' sorts the triggers into the groups of 'triggerGroups' in the page. 'weatherKinds' and 'dayPhases' are the plugin's own lists (src\\weather_data.h; CONTRACT.md 6c), 'temperatureStages' the stages of the body temperature (CONTRACT.md 6d): the key the file uses, the name the page shows. 'conditionGroups' sorts the conditions in the page. A condition with 'needs' is offered only when the plugin lists that word; one with 'partOf' is shown inside the row of the condition it names, not on its own. A quest field with 'parts' (keys from the quest catalogue) also lists the parts of quests (missions, each with its steps) after the quests and keeps those picked in the field 'parts' names, of the same condition list or start; that field has 'partOf' and is not shown on its own: its picks show in the quest field.",
+ "version": 8,
+ "speakers": {
+  "Kliff": "Kliff",
+  "Oongka": "Oongka",
+  "Damian": "Damiane"
+ },
+ "triggers": [
+  {
+   "kind": "interval",
+   "label": "Now and then, anywhere (plays by itself)",
+   "needs": "trigger:interval",
+   "help": "No special occasion needed: it plays by itself wherever the player is. After it has played, it waits a random time between the two numbers below, then plays again. Example: 10 and 20 means never sooner than 10 and never later than 20 minutes after the last time (minutes of play). Several of these? Put them in a rotation so they take turns instead of piling up.",
+   "fields": [
+    {
+     "name": "minMinutes",
+     "label": "Wait at least (minutes)",
+     "type": "number",
+     "min": 1,
+     "max": 600,
+     "default": 10
+    },
+    {
+     "name": "maxMinutes",
+     "label": "Wait at most (minutes)",
+     "type": "number",
+     "min": 1,
+     "max": 600,
+     "default": 20,
+     "notBelow": "minMinutes"
+    }
+   ],
+   "group": "byitself"
+  },
+  {
+   "kind": "idle",
+   "label": "After a long silence",
+   "needs": "trigger:idle",
+   "help": "When nobody has said anything (neither the game nor this plugin) and there was no fight for this long. Good for thoughts and monologues.",
+   "fields": [
+    {
+     "name": "afterMinutes",
+     "label": "Silent for (minutes)",
+     "type": "number",
+     "min": 1,
+     "max": 240,
+     "default": 10
+    }
+   ],
+   "group": "byitself"
+  },
+  {
+   "kind": "rotation",
+   "label": "When its rotation picks it (takes turns with others)",
+   "needs": "trigger:rotation",
+   "group": "byitself",
+   "help": "A rotation is a set of dialogues and lines that take turns under one shared rule: each time the rotation's moment comes, one of them plays. Use it for many short lines that may come up any time, so they do not pile up.",
+   "fields": []
+  },
+  {
+   "kind": "enter_region",
+   "label": "Entering a place",
+   "needs": "trigger:enter_region",
+   "help": "When the player comes into one of these places. A place can be a town, an area, a whole state, a country or a stretch of wilderness.",
+   "fields": [
+    {
+     "name": "regions",
+     "label": "Places (any of them)",
+     "type": "keys",
+     "catalog": "region",
+     "required": true
+    }
+   ],
+   "group": "place"
+  },
+  {
+   "kind": "leave_region",
+   "label": "Leaving a place",
+   "needs": "trigger:leave_region",
+   "help": "When the player leaves one of these places.",
+   "fields": [
+    {
+     "name": "regions",
+     "label": "Places (any of them)",
+     "type": "keys",
+     "catalog": "region",
+     "required": true
+    }
+   ],
+   "group": "place"
+  },
+  {
+   "kind": "enter_area",
+   "label": "Entering a drawn area",
+   "needs": "trigger:enter_area",
+   "group": "place",
+   "help": "When the player comes into one of these areas you drew on the Map tab. An area can be any shape, from a market square to a whole valley.",
+   "fields": [
+    {
+     "name": "areas",
+     "label": "Drawn areas (any of them)",
+     "type": "areas",
+     "required": true
+    }
+   ]
+  },
+  {
+   "kind": "leave_area",
+   "label": "Leaving a drawn area",
+   "needs": "trigger:leave_area",
+   "group": "place",
+   "help": "When the player leaves one of these areas you drew on the Map tab.",
+   "fields": [
+    {
+     "name": "areas",
+     "label": "Drawn areas (any of them)",
+     "type": "areas",
+     "required": true
+    }
+   ]
+  },
+  {
+   "kind": "near_point",
+   "label": "Coming near a spot on the map",
+   "needs": "trigger:near_point",
+   "help": "When the player comes within this distance of one exact spot. Easier: draw an area on the Map tab and pick \"Entering a drawn area\" instead. The game panel shows where you stand right now.",
+   "fields": [
+    {
+     "name": "x",
+     "label": "Spot X",
+     "type": "number",
+     "default": 0
+    },
+    {
+     "name": "y",
+     "label": "Spot Y",
+     "type": "number",
+     "default": 0
+    },
+    {
+     "name": "z",
+     "label": "Spot Z",
+     "type": "number",
+     "default": 0
+    },
+    {
+     "name": "radius",
+     "label": "Distance (metres)",
+     "type": "number",
+     "min": 1,
+     "max": 5000,
+     "default": 30
+    }
+   ],
+   "group": "place"
+  },
+  {
+   "kind": "weather_change",
+   "label": "The weather turns",
+   "needs": "trigger:weather_change",
+   "group": "timeweather",
+   "help": "When one of the ticked kinds of weather begins, once it has held for 5 seconds. None ticked = any change of weather, also rain or snow stopping (then Dry begins).",
+   "fields": [
+    {
+     "name": "weather",
+     "label": "Weather (any of them; none ticked = any change)",
+     "type": "choices",
+     "optionsFrom": "weatherKinds"
+    }
+   ]
+  },
+  {
+   "kind": "day_phase",
+   "label": "A part of the day begins",
+   "needs": "trigger:day_phase",
+   "group": "timeweather",
+   "help": "When the game's clock enters one of the ticked parts of the day, also when time jumps (for example after sleeping). None ticked = every one. Dawn begins at 04:00, day at 07:00, dusk at 18:00, night at 21:00.",
+   "fields": [
+    {
+     "name": "phases",
+     "label": "Parts of the day (any of them; none ticked = every one)",
+     "type": "choices",
+     "optionsFrom": "dayPhases"
+    }
+   ]
+  },
+  {
+   "kind": "temperature_change",
+   "label": "The body temperature changes",
+   "needs": "trigger:temperature_change",
+   "group": "timeweather",
+   "help": "When the body temperature of the character you are playing reaches one of the ticked stages, once it has held for 5 seconds. None ticked = any change. Arriving in the world or switching to another character starts nothing.",
+   "fields": [
+    {
+     "name": "temperature",
+     "label": "Body temperature (any of them; none ticked = any change)",
+     "type": "choices",
+     "optionsFrom": "temperatureStages"
+    }
+   ]
+  },
+  {
+   "kind": "combat_start",
+   "label": "A fight starts",
+   "needs": "trigger:combat_start",
+   "help": "When a fight begins.",
+   "fields": [],
+   "group": "fight"
+  },
+  {
+   "kind": "combat_end",
+   "label": "A fight is over",
+   "needs": "trigger:combat_end",
+   "help": "When there has been no fighting for a few seconds (the setting \"A fight counts as over after\").",
+   "fields": [],
+   "group": "fight"
+  },
+  {
+   "kind": "in_combat",
+   "label": "Again and again during a fight",
+   "needs": "trigger:in_combat",
+   "help": "While a fight goes on it plays, then waits, then plays again. Each wait is a random length between the two numbers below.",
+   "fields": [
+    {
+     "name": "minSeconds",
+     "label": "Wait at least (seconds)",
+     "type": "number",
+     "min": 3,
+     "max": 600,
+     "default": 20,
+     "integer": true
+    },
+    {
+     "name": "maxSeconds",
+     "label": "Wait at most (seconds)",
+     "type": "number",
+     "min": 3,
+     "max": 600,
+     "default": 60,
+     "integer": true,
+     "notBelow": "minSeconds"
+    }
+   ],
+   "group": "fight"
+  },
+  {
+   "kind": "line_heard",
+   "label": "When someone says something",
+   "needs": "trigger:line_heard",
+   "group": "fight",
+   "help": "Right after someone in the game says something near you: an enemy's shout in a fight, or an everyday remark. Say what counts: the type, who says it, or exact lines. Most bosses and other named characters say story lines in their fights, not ordinary shouts. Leave all three empty for any shout or everyday remark of anyone but Kliff, Oongka and Damiane. To play something after a cutscene, use the start “When a cutscene ends”; a line picked here is answered once its cutscene is over too. Whoever says it can also speak lines in this dialogue: pick their game lines, or write lines for someone you add under Character voices.",
+   "fields": [
+    {
+     "name": "remarks",
+     "label": "What they say (any of these types; none = any)",
+     "type": "choices",
+     "options": [
+      {
+       "value": "fight",
+       "label": "Shouts during a fight",
+       "stems": [
+        "aidialogstringinfogroup_battleing",
+        "aidialogstringinfo_battleing",
+        "aidialogstringinfo_battleing_graymane",
+        "aidialogstringinfo_battleing_greymane",
+        "aidialogstringinfo_battleing_reoccupation_win",
+        "aidialogstringinfo_battleing_reoccupation_lose"
+       ],
+       "examples": [
+        "aidialogstringinfogroup_battleing_02080",
+        "aidialogstringinfogroup_battleing_04602",
+        "aidialogstringinfo_battleing_graymane_42957",
+        "aidialogstringinfogroup_battleing_37836"
+       ]
+      },
+      {
+       "value": "threat",
+       "label": "Threats, and shouts as a fight begins",
+       "stems": [
+        "aidialogstringinfogroup_warning",
+        "aidialogstringinfo_warning",
+        "aidialogstringinfo_light_warning",
+        "aidialogstringinfo_battlestart_graymane"
+       ],
+       "examples": [
+        "aidialogstringinfo_battlestart_graymane_44306",
+        "aidialogstringinfogroup_warning_01305",
+        "aidialogstringinfogroup_warning_01881",
+        "aidialogstringinfogroup_warning_37415"
+       ]
+      },
+      {
+       "value": "story_fight",
+       "label": "Story lines during a fight",
+       "story": true,
+       "needs": "trigger:line_heard:story",
+       "about": "What bosses and other characters of the story say while you fight. A cutscene in the middle of the fight does not count.",
+       "stems": [
+        "*story_fight"
+       ],
+       "examples": [
+        "bloodcoronation_2500_globalgametrack_00062",
+        "karzul_bossencounter_stand_globalgametrack_00017",
+        "crogg_bossencounter_stand_globalgametrack_00022",
+        "mjordin_boss_9000_dlc_globalgametrack_00080"
+       ]
+      },
+      {
+       "value": "story",
+       "label": "Any story line",
+       "story": true,
+       "needs": "trigger:line_heard:story",
+       "about": "Everything said in cutscenes, quests, talks and boss fights. After a cutscene your dialogue plays once it is over.",
+       "stems": [
+        "*story"
+       ],
+       "examples": [
+        "bloodcoronation_3350_dlc_npc_01_00031",
+        "greymanecamp_0600_globalgametrack_00068",
+        "bloodcoronation_2500_boss_00_00006",
+        "shipgrave_sea_3000_day2_globalgametrack_00028"
+       ]
+      },
+      {
+       "value": "search",
+       "label": "Searching for you",
+       "stems": [
+        "aidialogstringinfogroup_detect"
+       ],
+       "examples": [
+        "aidialogstringinfogroup_detect_04694",
+        "aidialogstringinfogroup_detect_04294",
+        "aidialogstringinfogroup_detect_04929",
+        "aidialogstringinfogroup_detect_04350"
+       ]
+      },
+      {
+       "value": "hiding",
+       "label": "Calling you out of hiding",
+       "stems": [
+        "aidialogstringinfogroup_safezone",
+        "aidialogstringinfogroup_safezone_protect"
+       ],
+       "examples": [
+        "aidialogstringinfogroup_safezone_04373",
+        "aidialogstringinfogroup_safezone_04724",
+        "aidialogstringinfogroup_safezone_04722",
+        "aidialogstringinfogroup_safezone_protect_04512"
+       ]
+      },
+      {
+       "value": "tied",
+       "label": "Being tied up",
+       "stems": [
+        "aidialogstringinfogroup_bindback",
+        "aidialogstringinfo_bindback"
+       ],
+       "examples": [
+        "aidialogstringinfogroup_bindback_06660",
+        "aidialogstringinfogroup_bindback_01868",
+        "aidialogstringinfogroup_bindback_07853",
+        "aidialogstringinfogroup_bindback_00823"
+       ]
+      },
+      {
+       "value": "outlaw",
+       "label": "Outlaws pleading or cursing",
+       "stems": [
+        "aidialogstringinfogroup_criminal",
+        "aidialogstringinfo_criminal"
+       ],
+       "examples": [
+        "aidialogstringinfogroup_criminal_02831",
+        "aidialogstringinfo_criminal_03194",
+        "aidialogstringinfogroup_criminal_01835",
+        "aidialogstringinfo_criminal_03196"
+       ]
+      },
+      {
+       "value": "blame",
+       "label": "Scolding you",
+       "stems": [
+        "aidialogstringinfogroup_blame",
+        "aidialogstringinfo_blame"
+       ],
+       "examples": [
+        "aidialogstringinfogroup_blame_00168",
+        "aidialogstringinfogroup_blame_01234",
+        "aidialogstringinfogroup_blame_06610",
+        "aidialogstringinfogroup_blame_07147"
+       ]
+      },
+      {
+       "value": "bump",
+       "label": "When you bump into them",
+       "stems": [
+        "aidialogstringinfogroup_bump",
+        "aidialogstringinfo_bump",
+        "aidialogstringinfo_bump_angry"
+       ],
+       "examples": [
+        "aidialogstringinfogroup_bump_01062",
+        "aidialogstringinfogroup_bump_07506",
+        "aidialogstringinfogroup_bump_36338",
+        "aidialogstringinfogroup_bump_07502"
+       ]
+      },
+      {
+       "value": "look",
+       "label": "When they notice you looking",
+       "stems": [
+        "aidialogstringinfogroup_glance",
+        "aidialogstringinfo_glance",
+        "aidialogstringinfo_glance_weak"
+       ],
+       "examples": [
+        "aidialogstringinfogroup_glance_01115",
+        "aidialogstringinfogroup_glance_02193",
+        "aidialogstringinfogroup_glance_02667",
+        "aidialogstringinfogroup_glance_02651"
+       ]
+      },
+      {
+       "value": "hello",
+       "label": "Greetings",
+       "stems": [
+        "aidialogstringinfogroup_hello",
+        "aidialogstringinfo_hello",
+        "aidialogstringinfo_friendly_hello",
+        "aidialogstringinfo_contents_friendly_hello",
+        "aidialogstringinfo_contents_hello_guest",
+        "aidialogstringinfo_hello_guest"
+       ],
+       "examples": [
+        "aidialogstringinfogroup_hello_00200",
+        "aidialogstringinfogroup_hello_00004",
+        "aidialogstringinfogroup_hello_07658",
+        "aidialogstringinfogroup_hello_40685"
+       ]
+      },
+      {
+       "value": "thanks",
+       "label": "Thanking you",
+       "stems": [
+        "aidialogstringinfogroup_thank",
+        "aidialogstringinfo_thank",
+        "aidialogstringinfo_light_thank"
+       ],
+       "examples": [
+        "aidialogstringinfogroup_thank_00048",
+        "aidialogstringinfogroup_thank_00651",
+        "aidialogstringinfogroup_thank_35993",
+        "aidialogstringinfogroup_thank_03126"
+       ]
+      },
+      {
+       "value": "gift",
+       "label": "Giving you something",
+       "stems": [
+        "aidialogstringinfo_give",
+        "aidialogstringinfo_contents_give"
+       ],
+       "examples": [
+        "aidialogstringinfo_give_42431",
+        "aidialogstringinfo_give_42380",
+        "aidialogstringinfo_give_42255",
+        "aidialogstringinfo_give_42236"
+       ]
+      },
+      {
+       "value": "cheer",
+       "label": "Cheering others on",
+       "stems": [
+        "aidialogstringinfogroup_cheerup",
+        "aidialogstringinfo_cheerup",
+        "aidialogstringinfo_cheerupend"
+       ],
+       "examples": [
+        "aidialogstringinfogroup_cheerup_01830",
+        "aidialogstringinfogroup_cheerup_01832",
+        "aidialogstringinfogroup_cheerup_36759",
+        "aidialogstringinfogroup_cheerup_06768"
+       ]
+      },
+      {
+       "value": "beggar",
+       "label": "Beggars",
+       "stems": [
+        "aidialogstringinfogroup_beggar"
+       ],
+       "examples": [
+        "aidialogstringinfogroup_beggar_08304",
+        "aidialogstringinfogroup_beggar_08472",
+        "aidialogstringinfogroup_beggar_08321",
+        "aidialogstringinfogroup_beggar_08309"
+       ]
+      },
+      {
+       "value": "shop",
+       "label": "Shopkeepers",
+       "stems": [
+        "aidialogstringinfogroup_shop_sell",
+        "aidialogstringinfo_shop_sell",
+        "aidialogstringinfo_shop_sequencer"
+       ],
+       "examples": [
+        "aidialogstringinfogroup_shop_sell_41906",
+        "aidialogstringinfogroup_shop_sell_41918",
+        "aidialogstringinfogroup_shop_sell_42154",
+        "aidialogstringinfogroup_shop_sell_42085"
+       ]
+      },
+      {
+       "value": "guard",
+       "label": "Turning you away from a place",
+       "stems": [
+        "aidialogstringinfogroup",
+        "aidialogstringinfo_ejecte",
+        "aidialogstringinfo_expel",
+        "aidialogstringinfo_guard",
+        "aidialogstringinfo_minigame_noentry"
+       ],
+       "examples": [
+        "aidialogstringinfogroup_41860",
+        "aidialogstringinfogroup_41861",
+        "aidialogstringinfogroup_41863",
+        "aidialogstringinfo_ejecte_43105"
+       ]
+      },
+      {
+       "value": "chat",
+       "label": "Answers when you tell them things",
+       "stems": [
+        "aidialogstringinfo_affinity_low",
+        "aidialogstringinfo_affinity_mid",
+        "aidialogstringinfo_affinity_negative",
+        "aidialogstringinfo_affinity_high",
+        "aidialogstringinfo_affinity_max"
+       ],
+       "examples": [
+        "aidialogstringinfo_affinity_mid_51616",
+        "aidialogstringinfo_affinity_low_50361",
+        "aidialogstringinfo_affinity_high_50146",
+        "aidialogstringinfo_affinity_negative_52455"
+       ]
+      },
+      {
+       "value": "rain",
+       "label": "About the rain",
+       "stems": [
+        "aidialogstringinfo_raining"
+       ],
+       "examples": [
+        "aidialogstringinfo_raining_43582",
+        "aidialogstringinfo_raining_43575",
+        "aidialogstringinfo_raining_43597",
+        "aidialogstringinfo_raining_43613"
+       ]
+      },
+      {
+       "value": "sea",
+       "label": "At sea",
+       "stems": [
+        "aidialogstringinfo_voyagearrival",
+        "aidialogstringinfo_voyagedeparture",
+        "aidialogstringinfo_voyagefishing",
+        "aidialogstringinfo_voyageing",
+        "aidialogstringinfo_voyagesighting",
+        "aidialogstringinfo_voyagetyphoon"
+       ],
+       "examples": [
+        "aidialogstringinfo_voyageing_48768",
+        "aidialogstringinfo_voyagedeparture_48603",
+        "aidialogstringinfo_voyagearrival_48722",
+        "aidialogstringinfo_voyagefishing_49172"
+       ]
+      },
+      {
+       "value": "needs",
+       "label": "Hunger, thirst, tiredness and the like",
+       "stems": [
+        "aidialogstringinfo_contents_social_alertness",
+        "aidialogstringinfo_contents_social_hungry",
+        "aidialogstringinfo_contents_social_mirth",
+        "aidialogstringinfo_contents_social_quench",
+        "aidialogstringinfo_contents_social_sleepiness",
+        "aidialogstringinfo_contents_social_stuffed",
+        "aidialogstringinfo_contents_social_thirst",
+        "aidialogstringinfo_contents_social_toiletgoing",
+        "aidialogstringinfo_contents_social_toiletin",
+        "aidialogstringinfo_social_alertness",
+        "aidialogstringinfo_social_hungry",
+        "aidialogstringinfo_social_mirth",
+        "aidialogstringinfo_social_quench",
+        "aidialogstringinfo_social_sleepiness",
+        "aidialogstringinfo_social_stuffed",
+        "aidialogstringinfo_social_thirst",
+        "aidialogstringinfo_social_toiletgoing",
+        "aidialogstringinfo_social_toiletin"
+       ],
+       "examples": [
+        "aidialogstringinfo_social_hungry_49910",
+        "aidialogstringinfo_social_thirst_47548",
+        "aidialogstringinfo_social_sleepiness_49942",
+        "aidialogstringinfo_social_toiletgoing_47535"
+       ]
+      },
+      {
+       "value": "camp",
+       "label": "Workers and customers at your camp",
+       "stems": [
+        "aidialogstringinfo_management_contentment",
+        "aidialogstringinfo_management_dissatisfaction",
+        "aidialogstringinfo_management_waiting",
+        "aidialogstringinfo_management_worker_cheerup",
+        "aidialogstringinfo_management_worker_contentment",
+        "aidialogstringinfo_management_worker_flattery",
+        "aidialogstringinfo_management_worker_waiting"
+       ],
+       "examples": [
+        "aidialogstringinfo_management_waiting_45386",
+        "aidialogstringinfo_management_contentment_45408",
+        "aidialogstringinfo_management_dissatisfaction_46361",
+        "aidialogstringinfo_management_worker_cheerup_46713"
+       ]
+      },
+      {
+       "value": "games",
+       "label": "Games and races",
+       "stems": [
+        "aidialogstringinfogroup_minigame_idle",
+        "aidialogstringinfogroup_minigame_win",
+        "aidialogstringinfogroup_minigame_seotda_fake_catch_fail",
+        "aidialogstringinfogroup_minigame_seotda_idle",
+        "aidialogstringinfogroup_minigame_seotda_shuffle",
+        "aidialogstringinfogroup_minigame_seotda_win",
+        "aidialogstringinfo_minigame_win",
+        "aidialogstringinfo_minigame_lose",
+        "aidialogstringinfo_minigame_idle",
+        "aidialogstringinfo_minigame_horse_race",
+        "aidialogstringinfo_minigame_win_congrats",
+        "aidialogstringinfo_racelosing",
+        "aidialogstringinfo_racewinning"
+       ],
+       "examples": [
+        "aidialogstringinfo_minigame_win_43242",
+        "aidialogstringinfo_minigame_lose_43972",
+        "aidialogstringinfo_minigame_win_43275",
+        "aidialogstringinfo_minigame_lose_43947"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "voices",
+     "label": "Who says it (any of them; none = anyone)",
+     "type": "voices",
+     "parts": "characters"
+    },
+    {
+     "name": "characters",
+     "label": "Characters",
+     "type": "characters",
+     "partOf": "voices"
+    },
+    {
+     "name": "lines",
+     "label": "Exact lines (any of them; none = whatever they say)",
+     "type": "heardlines"
+    },
+    {
+     "name": "maxDistance",
+     "label": "Said within (metres)",
+     "type": "number",
+     "min": 1,
+     "max": 200,
+     "default": 25,
+     "integer": true
+    },
+    {
+     "name": "stopLine",
+     "label": "Take the place of what they said: cut it off and play this dialogue instead",
+     "type": "bool",
+     "default": false
+    }
+   ]
+  },
+  {
+   "kind": "knowledge_learned",
+   "label": "Learning something new",
+   "needs": "trigger:knowledge_learned",
+   "help": "The moment the player learns one of these knowledge entries. Leave the list empty for any entry.",
+   "fields": [
+    {
+     "name": "knowledge",
+     "label": "Knowledge entries (empty = any)",
+     "type": "keys",
+     "catalog": "knowledge"
+    }
+   ],
+   "group": "story"
+  },
+  {
+   "kind": "quest_started",
+   "label": "A quest or mission starts",
+   "needs": "trigger:quest_started",
+   "help": "When one of these quests or missions becomes 'in progress'.",
+   "needsOneOf": [
+    "quests",
+    "missions"
+   ],
+   "fields": [
+    {
+     "name": "quests",
+     "label": "Quests or their parts (any of them)",
+     "type": "keys",
+     "catalog": "quest",
+     "parts": "missions"
+    },
+    {
+     "name": "missions",
+     "label": "Missions (any of them)",
+     "type": "keys",
+     "catalog": "mission",
+     "partOf": "quests"
+    }
+   ],
+   "group": "story"
+  },
+  {
+   "kind": "quest_completed",
+   "label": "A quest or mission is finished",
+   "needs": "trigger:quest_completed",
+   "help": "When one of these quests or missions is completed. It plays right after it, ahead of the usual gap between dialogues.",
+   "needsOneOf": [
+    "quests",
+    "missions"
+   ],
+   "fields": [
+    {
+     "name": "quests",
+     "label": "Quests or their parts (any of them)",
+     "type": "keys",
+     "catalog": "quest",
+     "parts": "missions"
+    },
+    {
+     "name": "missions",
+     "label": "Missions (any of them)",
+     "type": "keys",
+     "catalog": "mission",
+     "partOf": "quests"
+    }
+   ],
+   "group": "story"
+  },
+  {
+   "kind": "boss_defeated",
+   "label": "After defeating a boss",
+   "needs": "trigger:quest_completed",
+   "help": "Right after the player beats one of these bosses (any of them). The game keeps no list of beaten bosses: it marks a defeat by finishing a step of the boss's quest (\"Defeat Saigord the Staglord\"), and this start waits for that step. For a boss fought twice, pick which fight. It plays right after it, ahead of the usual gap between dialogues.",
+   "fields": [
+    {
+     "name": "bosses",
+     "label": "Bosses (any of them)",
+     "type": "bosses",
+     "required": true
+    }
+   ],
+   "group": "story"
+  },
+  {
+   "kind": "visione_memory",
+   "label": "After watching a Visione memory",
+   "needs": "trigger:visione_memory",
+   "help": "Once a Visione memory the player watched is over (a memory from a Visione chip, or the Visione's own list). Pick memories to start only after those; leave the list empty for any memory. While a memory plays nothing starts by itself and a dialogue in progress is cut off, as in a cutscene. This start plays right after the memory, ahead of the usual gap between dialogues. 'Watched to the end' is CDBanter's own judgement: a memory whose line was cut off as it ended, of which under half the lines were said, or that lasted under 3 seconds counts as skipped.",
+   "fields": [
+    {
+     "name": "memories",
+     "label": "Visione memories (any of them; empty = any memory)",
+     "type": "keys",
+     "catalog": "memory"
+    },
+    {
+     "name": "toTheEnd",
+     "label": "Only if it was watched to the end (not skipped)",
+     "type": "bool",
+     "default": false
+    }
+   ],
+   "group": "story"
+  },
+  {
+   "kind": "cutscene_ended",
+   "label": "When a cutscene ends",
+   "needs": "trigger:cutscene_ended",
+   "help": "Right after a cutscene of the game is over, watched or skipped. Pick the cutscenes; leave the list empty for any cutscene. A scene often has several: each is listed on its own, with what is said in it. Your dialogue starts once the game is quiet, ahead of the usual gap between dialogues, also while you walk on in a scene that is still running. If no quiet moment comes in the next minute of play, it is not played. Visione memories have a start of their own.",
+   "fields": [
+    {
+     "name": "cutscenes",
+     "label": "Cutscenes (any of them; empty = any cutscene)",
+     "type": "keys",
+     "catalog": "cutscene"
+    }
+   ],
+   "group": "story"
+  },
+  {
+   "kind": "in_cutscene",
+   "label": "During a cutscene (experimental)",
+   "needs": "trigger:in_cutscene",
+   "help": "Experimental, not guaranteed to work. Your lines are heard while the cutscene plays, at the moment you choose: so many seconds after it begins, or after one of its own lines begins. It is said right then, over whatever happens, with no quiet time and no gap between dialogues. Breaths count as lines here. When the cutscene ends, the line being said is finished and the rest of the dialogue is dropped. The Cutscenes tab shows the whole cutscene on a time line and makes such a dialogue with one click.",
+   "fields": [
+    {
+     "name": "cutscenes",
+     "label": "Cutscenes (any of them)",
+     "type": "keys",
+     "catalog": "cutscene",
+     "required": true
+    },
+    {
+     "name": "after",
+     "label": "Counted from the beginning of",
+     "type": "cutline",
+     "default": "",
+     "of": "cutscenes"
+    },
+    {
+     "name": "seconds",
+     "label": "Seconds after it",
+     "type": "number",
+     "min": 0,
+     "max": 600,
+     "default": 0
+    }
+   ],
+   "group": "story"
+  },
+  {
+   "kind": "companion_joined",
+   "label": "A companion joins",
+   "needs": "trigger:companion_joined",
+   "help": "When one of these characters comes to be with you: in your party, summoned and within 80 m. Tick none for any of them.",
+   "fields": [
+    {
+     "name": "who",
+     "label": "Who (none ticked = any)",
+     "type": "speakers"
+    }
+   ],
+   "group": "company"
+  },
+  {
+   "kind": "companion_left",
+   "label": "A companion leaves",
+   "needs": "trigger:companion_left",
+   "help": "When one of these characters is no longer with you: more than 85 m away for 3 seconds, sent away, or no longer in your party. Tick none for any of them.",
+   "fields": [
+    {
+     "name": "who",
+     "label": "Who (none ticked = any)",
+     "type": "speakers"
+    }
+   ],
+   "group": "company"
+  },
+  {
+   "kind": "inspect",
+   "label": "Investigating something",
+   "needs": "trigger:inspect",
+   "help": "When the player starts inspecting something (a clue, a body, a trace).",
+   "fields": [],
+   "group": "doing"
+  },
+  {
+   "kind": "bounty_pickup",
+   "label": "When you pick up an outlaw",
+   "needs": "trigger:bounty_pickup",
+   "help": "Starts when a named bounty target is on your back, including after unloading your mount. Dropping the target cancels a waiting reaction.",
+   "fields": [],
+   "group": "doing"
+  },
+  {
+   "kind": "bounty_load",
+   "label": "When you load an outlaw onto your mount",
+   "needs": "trigger:bounty_load",
+   "help": "Starts when a named bounty target is loaded onto your own mount. A waiting reaction expires if you unload the target or leave range. Set Maximum distance under Transporting an outlaw to change the 10 m default.",
+   "fields": [],
+   "group": "doing"
+  },
+  {
+   "kind": "interaction",
+   "label": "Doing something with an animal or object",
+   "needs": "trigger:interaction:{interaction}",
+   "help": "Choose a horse, a dog or either. Only the Pet action counts. Riding or carrying an animal does not count.",
+   "fields": [
+    {
+     "name": "interaction",
+     "label": "What",
+     "type": "choice",
+     "default": "pet",
+     "options": [
+      {
+       "value": "pet",
+       "label": "Petting an animal (horse or dog)"
+      },
+      {
+       "value": "pet_horse",
+       "label": "Petting a horse"
+      },
+      {
+       "value": "pet_dog",
+       "label": "Petting a dog"
+      }
+     ]
+    }
+   ],
+   "group": "doing"
+  },
+  {
+   "kind": "manual",
+   "label": "Only when I start it by hand",
+   "needs": "play_conversation",
+   "help": "Nothing starts it by itself. Start it from the in-game menu (END key) or with Play in game here.",
+   "fields": [],
+   "group": "hand"
+  }
+ ],
+ "conditions": [
+  {
+   "name": "present",
+   "label": "These characters are with the player",
+   "type": "speakers",
+   "group": "who",
+   "help": "Every ticked character must be with you: in your party, summoned and within 80 m (the one you are playing counts). Whoever speaks a line that always plays (outside every branch, without its own “Only if…”) must be with you anyway.",
+   "opposite": "absent"
+  },
+  {
+   "name": "absent",
+   "label": "These characters are NOT with the player",
+   "type": "speakers",
+   "group": "who",
+   "opposite": "present"
+  },
+  {
+   "name": "playingAs",
+   "label": "The player is playing as",
+   "type": "speakers",
+   "group": "who",
+   "help": "Any of the ticked characters."
+  },
+  {
+   "name": "questsDone",
+   "label": "After these quests (finished)",
+   "type": "keys",
+   "catalog": "quest",
+   "group": "story",
+   "opposite": "questsNotDone",
+   "parts": "missionsDone",
+   "help": "Type a name from the quest log. Quests come first, then the parts of quests and their steps: the game's files often keep what the quest log shows as a part of a bigger quest (“The Frostwarden” is a part of “Lantern-lit Frost”)."
+  },
+  {
+   "name": "questsNotDone",
+   "label": "Before these quests (not finished yet)",
+   "type": "keys",
+   "catalog": "quest",
+   "group": "story",
+   "opposite": "questsDone",
+   "parts": "missionsNotDone",
+   "help": "Type a name from the quest log. Quests come first, then the parts of quests and their steps: the game's files often keep what the quest log shows as a part of a bigger quest (“The Frostwarden” is a part of “Lantern-lit Frost”)."
+  },
+  {
+   "name": "questsActive",
+   "label": "While these quests are in progress",
+   "type": "keys",
+   "catalog": "quest",
+   "group": "story",
+   "parts": "missionsActive",
+   "help": "Type a name from the quest log. Quests come first, then the parts of quests and their steps: the game's files often keep what the quest log shows as a part of a bigger quest (“The Frostwarden” is a part of “Lantern-lit Frost”)."
+  },
+  {
+   "name": "missionsDone",
+   "label": "After these missions (finished)",
+   "type": "keys",
+   "catalog": "mission",
+   "group": "story",
+   "opposite": "missionsNotDone",
+   "partOf": "questsDone"
+  },
+  {
+   "name": "missionsNotDone",
+   "label": "Before these missions (not finished yet)",
+   "type": "keys",
+   "catalog": "mission",
+   "group": "story",
+   "opposite": "missionsDone",
+   "partOf": "questsNotDone"
+  },
+  {
+   "name": "missionsActive",
+   "label": "While these missions are in progress",
+   "type": "keys",
+   "catalog": "mission",
+   "group": "story",
+   "partOf": "questsActive"
+  },
+  {
+   "name": "bossesBeaten",
+   "label": "These bosses are beaten",
+   "type": "bosses",
+   "group": "story",
+   "opposite": "bossesNotBeaten",
+   "help": "Every boss picked must be beaten in this playthrough. The game marks a defeat by finishing a step of the boss's quest; the list shows which step counts. For a boss fought twice, pick which fight."
+  },
+  {
+   "name": "bossesNotBeaten",
+   "label": "These bosses are not beaten yet",
+   "type": "bosses",
+   "group": "story",
+   "opposite": "bossesBeaten",
+   "help": "None of the bosses picked is beaten yet in this playthrough (for a boss fought twice: that fight)."
+  },
+  {
+   "name": "lastVisioneIs",
+   "label": "The Visione memory just watched is",
+   "type": "keys",
+   "catalog": "memory",
+   "group": "story",
+   "needs": "when:lastVisioneIs",
+   "help": "The last Visione memory the player watched is one of these. This stays true from the moment that memory ends until the next memory is watched or a save is loaded, so not only right after it. Leave the list empty and tick “watched to the end” for any memory watched to the end."
+  },
+  {
+   "name": "lastVisioneToEnd",
+   "label": "Only if it was watched to the end (not skipped)",
+   "type": "bool",
+   "default": false,
+   "group": "story",
+   "needs": "when:lastVisioneToEnd",
+   "partOf": "lastVisioneIs",
+   "help": "Shown inside “The Visione memory just watched is”: a skipped memory does not count. Skipped is Crimson Dialogue's own judgement: a line cut off as the memory ended, under half of its lines said, or under 3 seconds."
+  },
+  {
+   "name": "duringScenes",
+   "label": "Only during these scenes of the game",
+   "type": "keys",
+   "catalog": "scene",
+   "group": "story",
+   "needs": "when:duringScenes",
+   "help": "One of these scenes is running where you are. A scene is one piece of the story as the game runs it: a cutscene, a fight, a talk, or a cutscene with the fight that follows. In a fight of a scene your dialogue plays; while its cutscene plays nothing starts, so there it comes right after. It still counts for half a minute of play after the scene is over. Fighting a boss again (a rematch) runs the same scene as the first time; add “These bosses are not beaten yet” to leave rematches out."
+  },
+  {
+   "name": "knowledgeKnown",
+   "label": "The player knows these entries",
+   "type": "keys",
+   "catalog": "knowledge",
+   "group": "knowledge",
+   "opposite": "knowledgeUnknown"
+  },
+  {
+   "name": "knowledgeUnknown",
+   "label": "The player does NOT know these entries yet",
+   "type": "keys",
+   "catalog": "knowledge",
+   "group": "knowledge",
+   "opposite": "knowledgeKnown"
+  },
+  {
+   "name": "inRegions",
+   "label": "The player is inside one of these places",
+   "type": "keys",
+   "catalog": "region",
+   "group": "place",
+   "opposite": "notInRegions"
+  },
+  {
+   "name": "notInRegions",
+   "label": "The player is inside none of these places",
+   "type": "keys",
+   "catalog": "region",
+   "group": "place",
+   "opposite": "inRegions"
+  },
+  {
+   "name": "inAreas",
+   "label": "The player is inside one of these drawn areas",
+   "type": "areas",
+   "group": "place",
+   "opposite": "notInAreas",
+   "help": "Areas are drawn on the Map tab."
+  },
+  {
+   "name": "notInAreas",
+   "label": "The player is inside none of these drawn areas",
+   "type": "areas",
+   "group": "place",
+   "opposite": "inAreas"
+  },
+  {
+   "name": "timeBetween",
+   "label": "The game's clock is between",
+   "type": "timewindow",
+   "group": "time",
+   "help": "From the first time (included) to the second (not included). When the second is earlier, the window goes on past midnight: 19:00 to 05:00 is the evening and the night. The same time twice = the whole day."
+  },
+  {
+   "name": "dayPhaseIs",
+   "label": "It is this part of the day",
+   "type": "choices",
+   "optionsFrom": "dayPhases",
+   "group": "time",
+   "help": "Any of the ticked parts: dawn 04:00 to 07:00, day 07:00 to 18:00, dusk 18:00 to 21:00, night 21:00 to 04:00 on the game's clock."
+  },
+  {
+   "name": "weatherIs",
+   "label": "The weather is",
+   "type": "choices",
+   "optionsFrom": "weatherKinds",
+   "group": "time",
+   "opposite": "weatherIsNot",
+   "help": "At least one of the ticked kinds is there now. Kinds can hold together, like rain, clouds and wind."
+  },
+  {
+   "name": "weatherIsNot",
+   "label": "The weather is NOT",
+   "type": "choices",
+   "optionsFrom": "weatherKinds",
+   "group": "time",
+   "opposite": "weatherIs",
+   "help": "None of the ticked kinds is there now."
+  },
+  {
+   "name": "temperatureIs",
+   "label": "The body temperature is",
+   "type": "choices",
+   "optionsFrom": "temperatureStages",
+   "group": "time",
+   "opposite": "temperatureIsNot",
+   "help": "The body temperature of the character you are playing is at one of the ticked stages now."
+  },
+  {
+   "name": "temperatureIsNot",
+   "label": "The body temperature is NOT",
+   "type": "choices",
+   "optionsFrom": "temperatureStages",
+   "group": "time",
+   "opposite": "temperatureIs",
+   "help": "It is at none of the ticked stages now."
+  },
+  {
+   "name": "bountyCarry",
+   "label": "Transporting an outlaw",
+   "type": "choice",
+   "group": "who",
+   "needs": "when:bountyCarry",
+   "default": "any",
+   "options": [
+    {"value": "any", "label": "Does not matter"},
+    {"value": "either", "label": "Outlaw on your back or your mount"},
+    {"value": "player", "label": "Outlaw on your back"},
+    {"value": "mount", "label": "Outlaw on your mount"}
+   ],
+   "help": "Checks current transport of a named bounty target, even after you dismount. Someone lying nearby does not count. This cannot tell whether the outlaw is alive."
+  },
+  {
+   "name": "bountyMaxDistance",
+   "label": "Maximum distance (metres)",
+   "type": "number",
+   "group": "who",
+   "partOf": "bountyCarry",
+   "min": 1,
+   "max": 5000,
+   "integer": true,
+   "default": 10
+  },
+  {
+   "name": "combat",
+   "label": "Fighting or calm",
+   "type": "choice",
+   "group": "fight",
+   "default": "any",
+   "options": [
+    {
+     "value": "any",
+     "label": "Does not matter"
+    },
+    {
+     "value": "fighting",
+     "label": "Only during a fight"
+    },
+    {
+     "value": "calm",
+     "label": "Only when there is no fight"
+    }
+   ],
+   "help": "'Now and then, anywhere' and 'After a long silence' never start during a fight anyway."
+  },
+  {
+   "name": "flagsSet",
+   "label": "These flags are on",
+   "type": "flags",
+   "group": "flags",
+   "opposite": "flagsClear",
+   "help": "A flag is a name you make up that is either on or off, remembered per playthrough. A dialogue can switch flags on or off when it has finished, and you can flip them by hand in the game panel."
+  },
+  {
+   "name": "flagsClear",
+   "label": "These flags are off",
+   "type": "flags",
+   "group": "flags",
+   "opposite": "flagsSet"
+  }
+ ],
+ "gameSettings": [
+  {
+   "name": "autoPlay",
+   "label": "Dialogues may start by themselves",
+   "type": "bool",
+   "default": true,
+   "help": "Off = only dialogues you start by hand play."
+  },
+  {
+   "name": "quietAfterGameTalkSeconds",
+   "label": "Quiet time after the game's own talk (seconds)",
+   "type": "number",
+   "min": 0,
+   "max": 120,
+   "default": 10,
+   "integer": true,
+   "help": "After a cutscene or any talk of the game, wait this long before a dialogue may start."
+  },
+  {
+   "name": "quietAfterLoadSeconds",
+   "label": "Quiet time after loading (seconds)",
+   "type": "number",
+   "min": 5,
+   "max": 600,
+   "default": 10,
+   "integer": true,
+   "help": "After a load, or whenever you come back into the world, nothing starts by itself for this long. The “now and then” clocks only start counting then, and they stand still while the game is paused."
+  },
+  {
+   "name": "minGapSeconds",
+   "label": "Least time between two dialogues (seconds)",
+   "type": "number",
+   "min": 0,
+   "max": 3600,
+   "default": 90,
+   "integer": true,
+   "help": "Between two dialogues that started by themselves."
+  },
+  {
+   "name": "waitForOpeningSeconds",
+   "label": "How long a dialogue may wait for a quiet moment (seconds)",
+   "type": "number",
+   "min": 0,
+   "max": 300,
+   "default": 20,
+   "integer": true,
+   "help": "If no quiet moment comes in this time, it is dropped (and does not count as played)."
+  },
+  {
+   "name": "replayCutOffWithinSeconds",
+   "label": "Replay a dialogue cut off by the game if the interruption lasted at most (seconds)",
+   "type": "number",
+   "min": 0,
+   "max": 600,
+   "default": 60,
+   "integer": true,
+   "help": "When a cutscene or the game's own talk cuts a dialogue off, it plays again from its first line once the game is quiet, if the interruption lasted at most this long (and its conditions still hold). Longer: it is skipped this time, does not count as played, and comes again when its moment comes. 0 = never play it again."
+  },
+  {
+   "name": "hearingRangeMeters",
+   "label": "How far a companion can be and still be heard (metres)",
+   "type": "number",
+   "min": 10,
+   "max": 200,
+   "default": 80,
+   "integer": true,
+   "help": "How far a companion can be from you and still be heard; beyond this their line is not started, or stops."
+  },
+  {
+   "name": "combatOverSeconds",
+   "label": "A fight counts as over after (seconds without fighting)",
+   "type": "number",
+   "min": 2,
+   "max": 60,
+   "default": 8,
+   "integer": true
+  },
+  {
+   "name": "chanceScalePercent",
+   "label": "Make every chance bigger or smaller (%)",
+   "type": "number",
+   "min": 0,
+   "max": 300,
+   "default": 100,
+   "integer": true,
+   "help": "100 = as written. 50 = half as likely. 200 = twice as likely (never more than certain)."
+  }
+ ],
+ "triggerGroups": [
+  {
+   "name": "byitself",
+   "label": "Plays by itself from time to time (no special occasion)"
+  },
+  {
+   "name": "place",
+   "label": "At a place"
+  },
+  {
+   "name": "timeweather",
+   "label": "Time of day, weather and body temperature"
+  },
+  {
+   "name": "fight",
+   "label": "Fights, and what people say"
+  },
+  {
+   "name": "story",
+   "label": "Story, bosses, knowledge and Visione memories"
+  },
+  {
+   "name": "company",
+   "label": "Companions"
+  },
+  {
+   "name": "doing",
+   "label": "When the player does something"
+  },
+  {
+   "name": "hand",
+   "label": "Only by hand"
+  }
+ ],
+ "weatherKinds": [
+  {
+   "value": "rainy",
+   "label": "Rain",
+   "game": "Rainy",
+   "means": "rain is falling (and no snow)"
+  },
+  {
+   "value": "snowy",
+   "label": "Snow",
+   "game": "Snowy",
+   "means": "snow is falling"
+  },
+  {
+   "value": "windy",
+   "label": "Wind",
+   "game": "Windy",
+   "means": "strong wind"
+  },
+  {
+   "value": "fog",
+   "label": "Fog",
+   "game": "Fog",
+   "means": "fog"
+  },
+  {
+   "value": "cloudy",
+   "label": "Clouds",
+   "game": "Cloudy",
+   "means": "a cloudy sky"
+  },
+  {
+   "value": "sunny",
+   "label": "Dry",
+   "game": "Sunny",
+   "means": "no rain or snow is falling (the game calls this Sunny, also at night and under clouds, fog or wind)"
+  },
+  {
+   "value": "storm",
+   "label": "Storm",
+   "game": "Storm",
+   "means": "heavy rain under a heavy sky"
+  }
+ ],
+ "dayPhases": [
+  {
+   "value": "dawn",
+   "label": "Dawn",
+   "from": "04:00",
+   "to": "07:00"
+  },
+  {
+   "value": "day",
+   "label": "Day",
+   "from": "07:00",
+   "to": "18:00"
+  },
+  {
+   "value": "dusk",
+   "label": "Dusk",
+   "from": "18:00",
+   "to": "21:00"
+  },
+  {
+   "value": "night",
+   "label": "Night",
+   "from": "21:00",
+   "to": "04:00"
+  }
+ ],
+ "temperatureStages": [
+  {
+   "value": "frozen",
+   "label": "Frozen solid",
+   "game": "Freeze",
+   "means": "encased in ice, and it hurts"
+  },
+  {
+   "value": "freezing",
+   "label": "Freezing",
+   "game": "FreezePhase1",
+   "means": "stamina drains faster, and it hurts"
+  },
+  {
+   "value": "cold",
+   "label": "Cold",
+   "game": "Cold",
+   "means": "stamina drains faster and comes back slower"
+  },
+  {
+   "value": "normal",
+   "label": "Normal",
+   "game": "None",
+   "means": "neither cold nor hot"
+  },
+  {
+   "value": "hot",
+   "label": "Hot",
+   "game": "Hot",
+   "means": "stamina drains faster and comes back slower"
+  },
+  {
+   "value": "overheating",
+   "label": "Overheating",
+   "game": "BurnPhase1",
+   "means": "stamina drains faster, and it hurts"
+  },
+  {
+   "value": "burning",
+   "label": "On fire",
+   "game": "Burn",
+   "means": "burning, and it hurts"
+  }
+ ],
+ "conditionGroups": [
+  {
+   "name": "who",
+   "label": "Who is there"
+  },
+  {
+   "name": "story",
+   "label": "Story and bosses"
+  },
+  {
+   "name": "knowledge",
+   "label": "Knowledge"
+  },
+  {
+   "name": "place",
+   "label": "Where"
+  },
+  {
+   "name": "time",
+   "label": "Time of day, weather and body temperature"
+  },
+  {
+   "name": "fight",
+   "label": "Fighting"
+  },
+  {
+   "name": "flags",
+   "label": "Flags"
+  }
+ ]
+}

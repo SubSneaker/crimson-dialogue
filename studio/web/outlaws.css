@@ -1,0 +1,77 @@
+/* Packs > Outlaw scripts: context card + collapsible dialogue accordions using the actual DialogueEditor. */
+.outlaw-link { width: 100%; text-align: left; font: inherit; color: inherit; background: transparent; }
+.outlaw-link .n, .outlaw-link .sub { display: block; }
+.outlaw progress { width: 90px; height: 7px; accent-color: var(--accent); }
+.outlaw-tools { display: grid; gap: 8px; grid-template-columns: minmax(0,1fr) auto auto; }
+.outlaw-tools > *, .outlaw-page { min-width: 0; max-width: 100%; }
+.outlaw-desk { display: grid; grid-template-columns: clamp(135px,18%,185px) minmax(0,1fr); gap: 14px; align-items: start; }
+.outlaw-list { max-height: max(300px,calc(100dvh - 265px)); overflow: auto; padding-right: 8px; border-right: 1px solid var(--border); }
+.outlaw-list button { display: grid; grid-template-columns: minmax(0,1fr) auto; width: 100%; padding: 9px 10px; font: inherit; text-align: left; color: var(--text); border: none; border-bottom: 1px solid var(--border); background: none; cursor: pointer; }
+.outlaw-list button:hover { background: var(--hover); }
+.outlaw-list button[aria-current=true] { background: var(--sel); box-shadow: inset 3px 0 var(--accent); }
+.outlaw-list small { grid-column: 1/-1; color: var(--text-2); font-size: var(--fs-sm); }
+.outlaw-list svg { color: var(--ok); }
+.outlaw-page { display: grid; grid-template-columns: minmax(0,1fr); gap: 10px; overflow-wrap: anywhere; }
+.outlaw h2 { margin: 0; font: 600 26px/1.1 var(--font-serif); }
+.outlaw .row-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.outlaw .spacer { flex: 1; }
+
+/* collapsible game context card */
+.outlaw-context { display: grid; gap: 10px; padding: 10px 14px; border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface-2); font-size: var(--fs-sm); min-width: 0; max-width: 100%; }
+.outlaw-context > summary { display: flex; align-items: center; gap: 6px; cursor: pointer; list-style: none; user-select: none; }
+.outlaw-context > summary::-webkit-details-marker { display: none; }
+.outlaw-context[open] > summary svg { transform: rotate(90deg); }
+.outlaw-context .eyebrow { display: block; }
+.oc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px 18px; padding-top: 8px; border-top: 1px dashed var(--border); }
+.oc-grid > div { display: grid; gap: 5px; align-content: start; min-width: 0; }
+.oc-notice blockquote { margin: 2px 0 0; padding: 2px 0 2px 10px; border-left: 2px solid var(--accent); font: 400 var(--fs-md)/1.45 var(--font-serif); color: var(--text); white-space: pre-line; }
+.oc-notice footer { margin-top: 4px; font: italic 400 var(--fs-sm)/1.3 var(--font-sans); color: var(--text-2); }
+.oc-steps { margin: 2px 0; padding-left: 20px; display: grid; gap: 2px; color: var(--text-2); }
+.oc-steps li.here { color: var(--text); font-weight: 600; }
+.oc-steps li .chip { margin-left: 6px; font-weight: 400; }
+
+/* dialogue accordions */
+.outlaw-accs { display: grid; gap: 10px; min-width: 0; }
+.outlaw-acc { border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface); overflow: hidden; min-width: 0; }
+.outlaw-acc.open { border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
+.outlaw-acc.suggestion { border-style: dashed; background: var(--surface-2); }
+.outlaw-acc-head-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-right: 12px; }
+.outlaw-acc-head-row .outlaw-acc-head { flex: 1; min-width: 200px; }
+.outlaw-acc-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; width: 100%; padding: 11px 14px; font: inherit; text-align: left; color: var(--text); background: transparent; border: none; cursor: pointer; }
+.outlaw-acc-head:hover { background: var(--hover); }
+.outlaw-acc-title { display: grid; gap: 2px; flex: 1; min-width: 140px; }
+.outlaw-acc-title strong { font: 600 16px/1.2 var(--font-serif); }
+.outlaw-acc-title small { font-size: var(--fs-sm); }
+.outlaw-acc-body { padding: 12px 14px 16px; border-top: 1px solid var(--border); background: var(--bg); min-width: 0; }
+.outlaw-acc-body .editor.embedded { padding: 0; height: auto; overflow: visible; max-width: 100%; min-width: 0; }
+.outlaw-acc-body .editor.embedded .step { grid-template-columns: 24px 26px 104px minmax(0,1fr) auto auto; gap: 8px; }
+.outlaw-acc-body .editor.embedded .card,
+.outlaw-acc-body .editor.embedded .cond-grid > * { min-width: 0; max-width: 100%; }
+
+/* suggestion preview inside accordion */
+.outlaw-sugg-body { display: grid; gap: 10px; padding: 10px 14px 14px; border-top: 1px dashed var(--border); }
+.outlaw-sugg-lines { display: grid; gap: 6px; }
+.outlaw-sugg-line { display: grid; grid-template-columns: 78px minmax(0,1fr); gap: 8px; padding: 6px 10px; border-left: 3px solid var(--who,var(--accent)); background: var(--surface); border-radius: 4px; font-size: var(--fs-md); }
+.outlaw-sugg-line .exp-who { font-weight: 600; font-size: var(--fs-sm); color: var(--text-2); padding-top: 2px; }
+.outlaw-sugg-line .exp-say { font-family: var(--font-serif); line-height: 1.4; }
+
+/* accordion-like + bar to add another dialogue */
+.outlaw-acc-add { border: 1px dashed var(--border); border-radius: var(--r-md); background: var(--surface-2); overflow: hidden; }
+.outlaw-acc-add.open { border-style: solid; border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
+.outlaw-acc-add-btn { display: flex; align-items: center; gap: 8px; width: 100%; padding: 10px 14px; font: inherit; font-weight: 600; color: var(--accent); background: transparent; border: none; cursor: pointer; text-align: left; }
+.outlaw-acc-add-btn:hover { background: var(--hover); }
+.outlaw-acc-add-opts { display: grid; gap: 8px; padding: 10px 14px 14px; border-top: 1px dashed var(--border); background: var(--surface); }
+.outlaw-moment-picks { display: flex; flex-wrap: wrap; gap: 6px; }
+
+@container (max-width: 760px) {
+  .outlaw-desk { grid-template-columns: minmax(0,1fr); gap: 12px; }
+  .outlaw-list { display: flex; border: none; padding: 0 0 4px; }
+  .outlaw-list button { flex: 0 0 155px; }
+  .outlaw-tools { grid-template-columns: 1fr 1fr; }
+  .outlaw-tools input { grid-column: 1/-1; }
+}
+@container (max-width: 490px) {
+  .outlaw progress { display: none; }
+  .outlaw .cond-grid { grid-template-columns: minmax(0,1fr); }
+  .outlaw-sugg-line { grid-template-columns: minmax(0,1fr); gap: 2px; }
+}

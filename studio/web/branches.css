@@ -1,0 +1,165 @@
+/* CDBanter Studio: lines that play only if, branches and variables in the dialogue editor (branches.js, web tool 0.7.0).
+   Tokens and shared parts come from style.css (see STYLE.md); only what is special to these parts is here. */
+
+/* ---- a line's own "Only if…" and what it changes, under its words */
+.step .lineif, .step .linedo, .step .linethought {
+  display: flex; align-items: flex-start; gap: 6px; margin-top: 5px; font: 400 var(--fs-sm)/1.45 var(--font-sans);
+  color: var(--text-2); cursor: pointer; width: fit-content; max-width: 100%;
+}
+.step .lineif .ico, .step .linedo .ico, .step .linethought .ico { width: 14px; height: 14px; margin-top: 2px; color: var(--text-3); }
+.step .lineif:hover, .step .linedo:hover { color: var(--text); text-decoration: underline; text-decoration-color: var(--border-strong); }
+.step .stopwarn { display: block; line-height: 1.45; }
+.step .stopwarn .ico { width: 14px; height: 14px; margin-right: 5px; vertical-align: -2px; }
+.step .stopwarn a { color: var(--accent-ink); }
+.step .tools .btn.on, .step .tools .btn.on:hover:not(:disabled) { color: var(--accent-ink); background: var(--accent-soft); }
+.step.offpath > :not(.tools) { opacity: .45; }
+.step.offpath { background: transparent; }
+
+/* the panel under a line: its "Only if…" or its changes */
+.step-more {
+  display: grid; gap: 10px; margin: 0 -8px 8px; padding: 12px 14px 12px 54px; container-type: inline-size;
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--r-md);
+}
+.step-more-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; font-size: var(--fs-md); color: var(--text); }
+.step-more-head .ico { color: var(--text-3); align-self: center; }
+.step-more-head b { font-weight: 600; }
+
+/* ---- a branch: its ways side by side, splitting below its head and joining again above "then the dialogue continues" */
+.branch { display: grid; gap: 0; padding: 10px 0 8px; border-top: 1px solid var(--border); min-width: 0; }
+.steps > .branch:first-child { border-top-color: transparent; }
+.branch-head {
+  display: flex; align-items: center; gap: 10px; min-width: 0; padding: 0 0 8px; cursor: grab;
+  font: 600 var(--fs-md)/1.3 var(--font-sans); color: var(--text-2);
+}
+.branch-head > .num { width: 30px; flex: none; }
+.branch-head:hover .num .ico { opacity: .7; }
+.branch-head > .ico { color: var(--text-3); }
+.branch-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.branch-head .tools { display: flex; align-items: center; }
+.branch-head .tools .btn { color: var(--text-3); }
+.branch-head .tools .btn:hover:not(:disabled) { color: var(--text); }
+.branch-head .tools .btn.danger:hover:not(:disabled) { color: var(--bad); }
+.branch.drag-over > .branch-head { box-shadow: inset 0 2px 0 var(--accent); }
+.lanes {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 0 18px; margin-left: 42px; min-width: 0;
+  border-top: 2px solid var(--border-strong); border-bottom: 2px solid var(--border-strong);
+}
+.lane {
+  min-width: 0; padding: 0 0 10px 12px; border-left: 2px solid var(--border-strong); container: lane / inline-size;
+  transition: opacity var(--t-fast);
+}
+.lane.dim { opacity: .45; }
+.lane-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "eye tools" "cond tools"; align-items: start; gap: 2px 6px; padding: 8px 0 6px; }
+.lane-head .eyebrow { grid-area: eye; margin: 0; }
+.lane-head .lane-tools { grid-area: tools; display: flex; }
+.lane-head .lane-tools .btn { color: var(--text-3); }
+.lane-head .lane-tools .btn:hover:not(:disabled) { color: var(--text); }
+.lane-head .lane-tools .btn.danger:hover:not(:disabled) { color: var(--bad); }
+.lane-cond {
+  grid-area: cond; display: inline-flex; align-items: flex-start; gap: 6px; justify-self: start; max-width: 100%; text-align: left;
+  font: 600 var(--fs-md)/1.4 var(--font-sans); color: var(--text); background: none; border: 0; padding: 0; cursor: pointer; border-radius: var(--r-sm);
+}
+.lane-cond .ico { width: 14px; height: 14px; margin-top: 3px; color: var(--text-3); }
+button.lane-cond:hover > span { text-decoration: underline; text-decoration-color: var(--border-strong); }
+.lane-cond.static { font-weight: 400; color: var(--text-2); cursor: default; }
+.lane-builder { display: grid; gap: 10px; padding: 12px; margin: 2px 0 8px; background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--r-md); container-type: inline-size; }
+.lane-builder > .field input { max-width: 420px; }
+.lane > .warn { margin: 0 0 6px; }
+.lane .steps.nested .step { margin: 0; }
+.lane .step-more { margin-left: 0; margin-right: 0; padding-left: 14px; }
+.branch-foot { display: grid; gap: 6px; margin-left: 42px; padding-top: 8px; }
+.branch-foot .row-actions { flex-wrap: wrap; }
+.branch-foot .join { display: flex; align-items: center; gap: 6px; font-size: var(--fs-sm); color: var(--text-3); }
+.branch-foot .join .ico { width: 14px; height: 14px; }
+.ifnone { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; color: var(--text-2); }
+.ifnone select { height: 28px; font-size: 13.5px; }
+
+/* the end of a way's lines: add a line, write one, add a branch (and where a dragged line can be dropped) */
+.step-add { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 8px 0 2px; border-top: 1px dashed var(--border); }
+.step-add.top { padding: 10px 8px; border: 1px dashed var(--border-strong); border-radius: var(--r-md); margin-top: 6px; }
+.step-add.drag-over { box-shadow: inset 0 2px 0 var(--accent); }
+.step-foot.row-actions { flex-wrap: wrap; align-items: center; margin-top: 6px; }
+.step-foot .hint .ico { width: 14px; height: 14px; color: var(--text-3); }
+
+/* a line inside a narrow way: who says it and its tools on top, the words below, the wait under them */
+@container lane (max-width: 620px) {
+  .step { grid-template-columns: 26px 28px minmax(0, 1fr) auto; grid-template-areas: "num play spk tools" ". text text text" ". pause pause pause"; gap: 6px 8px; padding: 8px 4px; }
+  .step > .num { grid-area: num; }
+  .step > .btn.play { grid-area: play; }
+  .step > .spk, .step > .recspeaker { grid-area: spk; justify-self: start; max-width: 100%; min-width: 0; }
+  .step > .linebox { grid-area: text; margin: -4px -8px 0; }
+  .step > .pause { grid-area: pause; justify-self: start; }
+  .step > .tools { grid-area: tools; }
+  .step .pause > span:last-child { display: none; }
+  .lane-builder { padding: 10px; }
+}
+@container lane (max-width: 400px) {
+  .step .tools .btn.mv { display: none; }
+  .lanes .lanes { margin-left: 8px; }
+}
+
+/* ---- the condition builder: All / Any / None of these, condition rows, the result as a sentence */
+.cb { display: grid; gap: 10px; min-width: 0; }
+.cb.nested { padding: 8px 0 4px 12px; border-left: 2px solid var(--border-strong); }
+.cb-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.cb-mode button { height: 28px; padding: 0 11px; }
+.cb-rows { display: grid; gap: 0; }
+.cb-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: start; padding: 8px 0; border-top: 1px dashed var(--border); min-width: 0; }
+.cb-row:first-child { border-top: 0; padding-top: 2px; }
+.cb-row > .field.sf { min-width: 0; grid-column: 1; }
+.cb-row > .cb-x { grid-column: 2; grid-row: 1; }
+.cb-row > * { min-width: 0; }
+.cb-add select { width: 100%; max-width: 420px; }
+.cb-x { margin-top: -2px; color: var(--text-3); }
+.cb-x:hover { color: var(--text); }
+.cb-var { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font-size: 13.5px; color: var(--text-2); min-width: 0; }
+.cb-var .lbl { font: 600 13px/1.3 var(--font-sans); color: var(--text-2); }
+.cb-var > .small { flex-basis: 100%; }
+.cb-name { width: 180px; max-width: 100%; height: 30px; font-family: var(--font-mono); font-size: 13px; }
+.cb-value { width: 120px; height: 30px; }
+.cb-num { width: 76px; height: 30px; }
+.cb-which { max-width: min(280px, 100%); height: 30px; }
+.cb-var select, .chg-row select { height: 30px; font-size: 13.5px; }
+.cb-says { margin: 0; }
+
+/* what changes: set / add to / clear a variable */
+.chg { display: grid; gap: 8px; min-width: 0; }
+.chg-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font-size: 13.5px; color: var(--text-2); min-width: 0; }
+.chg .row-actions { align-items: center; }
+
+/* ---- "Listen as if…": the pretend situation and the way it takes */
+.listen-as { display: grid; gap: 8px; padding: 10px 12px; background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--r-md); min-width: 0; }
+.la-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; min-width: 0; }
+.la-row > .lbl { font: 600 13px/1.3 var(--font-sans); color: var(--text-2); }
+.la-row .row-actions { gap: 4px 12px; align-items: center; }
+.la-as, .la-num, .la-var { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; color: var(--text-2); }
+.la-as select { height: 28px; font-size: 13.5px; }
+.la-num input { width: 64px; height: 28px; }
+.la-var input { width: 110px; height: 28px; }
+.la-show { font-size: 13.5px; color: var(--text-2); }
+.la-says { margin: 0; }
+
+/* ---- "With the player": who speaks lines that always play is ticked and cannot be unticked */
+.spk-locked .check.locked { color: var(--text-2); cursor: default; }
+.spk-locked .check.locked input { cursor: default; }
+
+/* ---- the variables drawer */
+.vars-drawer .var-item { display: grid; gap: 4px; padding: 10px 0; border-top: 1px solid var(--border); min-width: 0; }
+.vars-drawer .var-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.vars-drawer .var-name .id { font-weight: 600; }
+.vars-drawer .var-game { color: var(--text-2); }
+.vars-drawer .small a { color: var(--accent-ink); }
+
+/* ---- the game panel: variables as the game has them now */
+.memrow .vset { display: inline-flex; align-items: center; gap: 6px; }
+.memrow .vset input { width: 120px; height: 28px; }
+
+@media (max-width: 820px) {
+  .lanes, .branch-foot { margin-left: 8px; }
+  .step-more { padding-left: 14px; }
+}
+
+/* ---- the save report in Settings: what is not in the game's file, where dialogues stop early */
+.save-report { display: grid; gap: 8px; color: var(--text-2); line-height: 1.5; max-width: 90ch; }
+.save-report b { font-weight: 600; color: var(--text); }
+.save-report a { color: var(--accent-ink); }

@@ -1,0 +1,82 @@
+/* Crimson Dialogue Studio: the Packs tab's "Expansion lines" page (expansion.js, CONTRACT.md 6p). Only what is special to
+   it; buttons, fields, notices, cards, the badge (.chip.exp) and the editor column come from style.css, the audio tags
+   and the text box from voices.css (see STYLE.md). Each place is set like a script: the lines around it quiet, the
+   expansion's line itself with its badge, then what to do. It lays itself out by its own width (container queries), so
+   it works in the Packs tab next to the list, on a phone and on a wide screen. */
+
+.expreview { display: grid; gap: 14px; min-width: 0; align-content: start; container-type: inline-size; }
+.expreview .exp-back { display: none; justify-self: start; margin-bottom: -6px; }
+
+/* a phone: the page takes the whole width (the list of packs is one tap away, "Packs" on top) */
+@media (max-width: 640px) {
+  .packs-page.exp-open { grid-template-columns: minmax(0, 1fr); }
+  .packs-page.exp-open > .clist { display: none; }
+  .expreview .exp-back { display: inline-flex; }
+}
+.expreview .expfocus { display: flex; align-items: center; gap: 4px 10px; flex-wrap: wrap; }
+.expreview .card > h3 { margin-bottom: 0; }
+
+/* one dialogue or rotation, with its uses below */
+.exp-group { display: grid; gap: 0; min-width: 0; border-top: 1px solid var(--border); padding-top: 12px; }
+.exp-group:first-of-type { border-top: 0; padding-top: 0; }
+.exp-ghead { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; min-width: 0; margin-bottom: 4px; }
+.exp-ghead > .ico { color: var(--text-3); flex: none; }
+.exp-gname { font: 600 var(--fs-md)/1.3 var(--font-sans); color: var(--text); min-width: 0; overflow-wrap: anywhere; }
+a.exp-gname:hover { color: var(--accent-ink); }
+.exp-start { flex: 1 1 100%; padding-left: 24px; }
+
+/* one use: where, the lines around it, then the action (or the take maker) */
+.exp-use, .exp-swap { display: grid; gap: 8px; min-width: 0; padding: 12px 0 14px 24px; border-top: 1px dashed var(--border); }
+.exp-group > .exp-use:nth-of-type(1) { border-top: 0; }
+.exp-swap { padding-left: 0; border-top: 1px solid var(--border); }
+.exp-swap:first-of-type { border-top: 0; }
+.exp-use.open { background: linear-gradient(var(--hover), var(--hover)) no-repeat; border-radius: var(--r-md); padding-right: 12px; }
+.exp-pos { margin-bottom: -2px; }
+
+.exp-script { display: grid; gap: 3px; min-width: 0; }
+.exp-ctx, .exp-line { display: grid; grid-template-columns: 26px 84px minmax(0, 1fr); align-items: baseline; gap: 2px 8px; min-width: 0; }
+.exp-ctx { color: var(--text-3); }
+.exp-ctx::before { content: ""; }
+.exp-line { grid-template-columns: 26px 84px minmax(0, 1fr) auto; align-items: center; }
+.exp-who { position: relative; padding-left: 10px; font: 600 var(--fs-sm)/1.4 var(--font-sans); color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.exp-who::before { content: ""; position: absolute; left: 0; top: .45em; width: 6px; height: 6px; border-radius: 50%; background: var(--who); }
+.exp-ctx .exp-who { color: var(--text-3); font-weight: 500; }
+.exp-say { font: 400 var(--fs-line)/1.45 var(--font-serif); color: var(--text); min-width: 0; overflow-wrap: anywhere; }
+.exp-ctx .exp-say { font-size: 15px; color: var(--text-3); }
+.exp-acts { margin-top: 2px; }
+
+/* making a take: the words (the voice panel's text box, smaller), the tags, then the takes to pick from */
+.exp-make { display: grid; gap: 10px; min-width: 0; padding-top: 4px; }
+.exp-text { width: 100%; min-height: 64px; font: 400 17px/1.5 var(--font-serif); }
+.exp-make .tagtext, .exp-swap .tagtext { min-width: 0; }
+.exp-takes { display: grid; gap: 0; min-width: 0; border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface-2); }
+.exp-take { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; align-items: center; gap: 4px 10px; padding: 8px 10px;
+  border-top: 1px solid var(--border); min-width: 0; cursor: pointer; }
+.exp-take:first-child { border-top: 0; }
+.exp-take:hover { background: var(--hover); }
+.exp-take.on { background: var(--sel); box-shadow: inset 2px 0 0 var(--accent); }
+.exp-take input[type=radio] { margin: 0; accent-color: var(--accent); }
+div.exp-take { grid-template-columns: auto minmax(0, 1fr) auto; cursor: default; }
+.exp-take-txt { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; min-width: 0; }
+.exp-take-txt .ellip { flex: 1 1 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* a swap: the game line before, the new line now, side by side when there is room */
+.exp-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px 20px; min-width: 0; }
+.exp-was, .exp-now { display: grid; gap: 4px; min-width: 0; padding: 8px 10px; border-radius: var(--r-md); border-left: 2px solid var(--who); background: var(--surface-2); }
+.exp-was .exp-line, .exp-now .exp-line { grid-template-columns: 26px minmax(0, 1fr) auto; }
+.exp-was .exp-say { color: var(--text-2); }
+
+@container (max-width: 560px) {
+  .exp-use { padding-left: 0; }
+  .exp-start { padding-left: 0; }
+  .exp-ctx, .exp-line { grid-template-columns: 26px minmax(0, 1fr); }
+  .exp-line { grid-template-columns: 26px minmax(0, 1fr) auto; }
+  .exp-ctx .exp-who, .exp-line .exp-who { grid-column: 2 / -1; padding-left: 10px; }
+  .exp-ctx .exp-say { grid-column: 2 / -1; }
+  .exp-line .exp-say { grid-column: 2; }
+  .exp-ctx::before { display: none; }
+  .exp-pair { grid-template-columns: minmax(0, 1fr); }
+  /* a take's "Use this take" (or "In use") goes under its words; the play button stays first */
+  div.exp-take { grid-template-columns: auto minmax(0, 1fr); }
+  div.exp-take > .btn:not(.play), div.exp-take > .chip { grid-column: 2; justify-self: start; }
+}
